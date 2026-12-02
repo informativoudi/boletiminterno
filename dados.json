@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-11-23T19:34:17.266Z",
+ "atualizado": "2026-12-02T20:22:45.954Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -18,19 +18,28 @@
  "edicoes": [
   {
    "id": "ed-x5ovapew",
-   "mes": "2027-01",
-   "rotulo": "janeiro/27",
+   "mes": "2026-11",
+   "rotulo": "novembro/26",
    "status": "online",
    "faixa": [
-    "EU AJUDO NA LATA",
-    "CONFIRA O RESULTADO DA CAMPANHA DEZEMBRO VERMELHO",
-    "INFORMAÇÃO TAMBÉM É CUIDADO",
-    "CONFRATERNIZAÇÃO DE FIM DE ANO: VEM AÍ!"
+    "PAUSA PARA O CAFÉ: TEREMOS EDIÇÃO ESPECIAL DE FIM DE ANO",
+    "A UNIMED UBERLÂNDIA É GPTW PELA 8ª VEZ CONSECUTIVA",
+    "AVALIAÇÃO DE PERFOMANCE: DE 02/12 A 30/01  ",
+    "SIGA O NOVO PERFIL DA POPVITA: @popvita_",
+    "ATUALIZAÇÃO DO E-MAIL UNIMED: CADASTRE SEU E-MAIL NOS SERVIÇOS NÃO LIGADOS AO TRABALHO (WELLHUB, PLANO DE SAÚDE, PLANO ODONTOLÓGICO, ETC.)"
    ],
    "informes": {
     "titulo": "Informes Gerais: comece por aqui!",
     "subtitulo": "Confira os destaques, participe das iniciativas e aproveite as oportunidades preparadas para você.",
     "cards": [
+     {
+      "icone": "☕",
+      "titulo": "Pausa para o Café",
+      "texto": "<p>Preparamos uma edição especial do nosso encontro mensal. Já marque na sua agenda o dia <b>11/12, das 9h30 às 10h30,</b> e participe conosco.<br><br><mark class=\"r-lima\">Contamos com você!</mark></p>",
+      "cor": "lima",
+      "link": "",
+      "linkTexto": ""
+     },
      {
       "icone": "🧠",
       "titulo": " Quiz do Boletim:",
@@ -42,17 +51,17 @@
      {
       "icone": "❤️",
       "titulo": " Dezembro Vermelho:",
-      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas. Fique ligado nas ações que preparamos!</p>",
-      "cor": "verde",
+      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas.&nbsp;</p>",
+      "cor": "amarelo",
       "link": "",
       "linkTexto": "Saiba mais"
      },
      {
-      "icone": "🎄",
-      "titulo": " Confraternização de fim de ano:",
-      "texto": "<p>Nossa confraternização já tem data: [dia/mês], às [horário], em [local]. Fique de olho nos canais oficiais para mais detalhes e confirme sua presença!<br></p>",
-      "cor": "areia",
-      "link": "www.evento.com.br",
+      "icone": "🌍",
+      "titulo": "UNI ID",
+      "texto": "<p><b>Faça parte de um grupo que ajuda a fortalecer a diversidade e a inclusão na nossa organização.</b></p><p>O Uni ID é um espaço de troca, aprendizado e construção coletiva, onde diferentes perspectivas contribuem para reflexões e iniciativas que promovem um ambiente cada vez mais inclusivo!</p><p><b><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hfocUYfTi4xGksnIjfhOsplUQUNQR1VVSUtGVzNTREs2TkJNQjhQMUtFQS4u\" target=\"_blank\" rel=\"noopener\">Clique aqui, acesse o edital, conheça mais sobre o grupo e faça sua inscrição.&nbsp;</a></b></p>",
+      "cor": "rosa",
+      "link": "",
       "linkTexto": "Saiba mais"
      }
     ]
@@ -62,30 +71,178 @@
      "id": "xcvxyap9",
      "tipo": "noticia",
      "menu": "acontece",
-     "secao": "PAUSA PARA O CAFÉ",
-     "titulo": "O nosso Pausa para o Café já é compromisso de todos os colaboradores na última sexta do mês.",
-     "disposicao": "texto",
-     "midias": [],
-     "texto": "<p>Não conseguiu acompanhar esse momento ao vivo? Clique aqui para conferir a gravação e fique ligado nas próximas comunicações no Viva Engage, onde todos os cortes e informações serão divulgados!</p><p>Lembre-se: todos os últimos encontros do Pausa para o Café estão disponíveis no Painel de Novidades Gente e Gestão no SharePoint do RH. Clique aqui para acessar!</p><p><b><mark class=\"r-verde\">Nos vemos no próximo!</mark></b><br></p>",
-     "botoes": [],
-     "destaque": null
-    },
-    {
-     "id": "xf8dcddp",
-     "tipo": "noticia",
-     "menu": "eventos",
-     "secao": "ACONTECE NA UNIMED UBERLÂNDIA",
-     "titulo": "A última pesagem da campanha Eu Ajudo na Lata aconteceu em novembro, e o resultado é motivo de orgulho",
-     "disposicao": "direita",
+     "secao": "GPTW",
+     "titulo": "Somos GPTW pela 8ª vez consecutiva!",
+     "disposicao": "esquerda",
      "midias": [
       {
-       "url": "imagens/ca28037d985de439.jpg",
+       "url": "imagens/4b75f191b0fcb6fd.jpg",
        "legenda": "",
        "tipo": "imagem"
       }
      ],
-     "texto": "<p>A última pesagem da campanha Eu Ajudo na Lata aconteceu em novembro, e o resultado é motivo de orgulho</p><p>Obrigado a cada colaborador e área que separou, juntou e entregou seus lacres. Pequenos gestos, quando somados, transformam realidades. 💚</p><p>[Destaque para as áreas que mais arrecadaram, se houver.]<br></p>",
+     "texto": "<p>A Unimed Uberlândia .....</p>",
      "botoes": [],
+     "destaque": null
+    },
+    {
+     "id": "xfuh6kky",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "Doação de Sangue",
+     "titulo": "Doação de Sangue: um gesto simples que salva vidas",
+     "disposicao": "esquerda",
+     "midias": [
+      {
+       "url": "https://youtube.com/shorts/ppkT98JJP4g?feature=share",
+       "legenda": "",
+       "tipo": "video"
+      }
+     ],
+     "texto": "<p>Em novembro, mês em que se comemora o <b><mark class=\"r-laranja\">Dia Nacional do Doador de Sangue (25/11),</mark></b> convidamos nossos colaboradores e toda a sociedade a reservar um espaço na agenda para uma ação que salva vidas.&nbsp;</p><p>Doar sangue é um gesto simples, seguro e essencial para a saúde coletiva. <strong><mark class=\"r-laranja\">Uma única doação pode ajudar até quatro vidas.</mark></strong>&nbsp;Já dá para ter uma noção da sua importância, né?</p><p>Como forma de agradecimento, os colaboradores que reservaram um tempo para doar receberam uma lembrancinha simbólica. E mais uma vez, a cada um, o nosso muito obrigado!</p><p><strong>E tem mais:</strong>&nbsp;a nossa colaboradora Andrielly Antunes tem uma relação especial com a doação de sangue. Dê o play e conheça a história dela!&nbsp;&nbsp;</p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<strong>Sempre é tempo de doar, e ainda dá tempo neste ano!</strong> Procure o Hemocentro de Uberlândia e doe você também.&nbsp;&nbsp;",
+      "cor": "laranja"
+     }
+    },
+    {
+     "id": "xf8dcddp",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "Nova Sede",
+     "titulo": "Rumo à #NovaSede: o projeto oficialmente saiu do papel.",
+     "disposicao": "esquerda",
+     "midias": [
+      {
+       "url": "https://youtube.com/shorts/MD7Xd5p7cio",
+       "legenda": "",
+       "tipo": "video"
+      },
+      {
+       "url": "imagens/a547b6b6dc6c0c73.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/c9ab19528b879108.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/53f1ef5db2e30248.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
+     "texto": "<p>Depois da emissão do alvará de construção, nossa obra já começou a ser movimentada e, no dia 1º de dezembro, realizamos uma visita ao terreno onde a nova estrutura será construída. Ainda é apenas o começo, mas já é possível enxergar que estamos iniciando uma nova etapa para o Grupo Unimed Uberlândia.</p><p>Ao longo dos próximos meses, vamos acompanhar juntos a evolução desse projeto. Além das atualizações sobre a obra, também vamos compartilhar informações sobre os objetivos da Nova Sede, os avanços de cada fase e responder às principais dúvidas que vocês já enviaram.</p><p>Queremos que essa seja uma construção acompanhada de perto por todos. Afinal, mais do que um novo prédio, estamos falando de um espaço pensado para apoiar o crescimento do nosso Grupo e proporcionar ainda mais integração entre as equipes.</p>",
+     "botoes": [
+      {
+       "texto": "Envie sua dúvida aqui.",
+       "url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hbAoTkKoynFBnBKHXi0vpAVUQTFTQ0RQWTQ1MVZNOEM5QUZRQVpWWDU0Ni4u&route=shorturl",
+       "cor": "laranja"
+      }
+     ],
+     "destaque": {
+      "texto": "<p><b>Tem alguma dúvida sobre a Nova Sede?</b></p><p>Estamos preparando um espaço para reunir informações oficiais sobre o projeto e responder às principais perguntas também.&nbsp;</p>",
+      "cor": "verde"
+     }
+    },
+    {
+     "id": "xobas6aj",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "PopVita",
+     "titulo": "Nova rede social da PopVita",
+     "disposicao": "esquerda",
+     "midias": [
+      {
+       "url": "imagens/2931f238fece3587.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
+     "texto": "<p>A PopVita, plano de saúde coletivo empresarial do Grupo Unimed Uberlândia, tem foco em modelos acessíveis e digitais. Como parte da renovação da sua presença digital, passa a se comunicar por uma nova página no Instagram: <a href=\"https://www.instagram.com/popvita_/\" target=\"_blank\" rel=\"noopener\">@popvita_</a>. Ela substitui o antigo perfil @popvitasaude.</p><p>A mudança vale apenas para as redes sociais. A operação, os fluxos de trabalho e os canais de atendimento continuam os mesmos.</p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<p>&nbsp; Quer ajudar nesse primeiro impulso? Siga, curta e compartilhe!&nbsp;&nbsp;</p>",
+      "cor": "lima"
+     }
+    },
+    {
+     "id": "xclvqj6w",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "SAD",
+     "titulo": "Remodelação do Modelo Operacional do SAD ",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>Em [colocar a datinha], iniciamos oficialmente o Projeto de Remodelação do Modelo Operacional do Serviço de Atenção Domiciliar (SAD). O objetivo é tornar a gestão da jornada do paciente mais integrada, rastreável, segura e eficiente.</p><p>Hoje, grande parte da operação se apoia em controles manuais, planilhas, e-mails e informações distribuídas entre sistemas e equipes. O projeto vai padronizar processos assistenciais e administrativos, revisar regras de negócio e concentrar a operação nos sistemas que o Grupo já utiliza (TASY e IRYS). É um projeto estruturante, com impactos relevantes na operação e nos fluxos internos.</p><p><strong><mark class=\"r-amarelo\">Frentes de trabalho</mark></strong></p><ul><li><strong>TASY:</strong> gestão assistencial e da farmácia do SAD, iniciando pela migração da Farmácia.</li><li><strong>IRYS:</strong> entrada de demandas, autorizações, auditoria de contas e faturamento.</li><li><strong>Processos:</strong> mapeamento, padronização e revisão das regras de negócio.</li></ul><p><strong><mark class=\"r-amarelo\">Objetivos</mark></strong></p><ul><li>Reduzir a dependência de controles manuais e paralelos.</li><li>Ampliar a rastreabilidade da jornada do paciente.</li><li>Fortalecer os mecanismos de controle e auditoria.</li><li>Gerar informações e indicadores confiáveis para apoiar a gestão.</li></ul><p><strong><mark class=\"r-amarelo\">Áreas diretamente impactadas:</mark></strong> SAD (assistencial, regulação e Farmácia SAD), Auditoria Concorrente (auditoria de contas), Financeiro (Faturamento e Pré-processamento), Suprimentos, Contabilidade, Tecnologia da Informação e prestadores parceiros de Home Care.</p><p><strong><mark class=\"r-amarelo\">Frente do projeto</mark></strong></p><ul><li><strong>Patrocinadora:</strong> Mariane Santos Parreiras Tarabal</li><li><strong>Líderes:</strong> Bruno de Almeida Nogueira e Lazaro Franca Nonato</li><li><strong>Projeto:</strong> Cristal Celestino de Oliveira</li></ul><p>O sucesso depende do engajamento das áreas, da colaboração entre equipes e da transparência nas informações.</p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<p><b>Fique ligado: </b>seguiremos comunicando os próximos passos. Contamos com vocês nessa jornada!&nbsp;&nbsp;</p>",
+      "cor": "lima"
+     }
+    },
+    {
+     "id": "x89aara6",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "Conversa com os Diretores",
+     "titulo": "Conversa com os Diretores: diálogo que aproxima",
+     "disposicao": "esquerda",
+     "midias": [
+      {
+       "url": "imagens/f4439494d53cf73f.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/4c38a8f421c69d42.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/089c94db102b10cb.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
+     "texto": "<p>No dia 26 de novembro, aconteceu mais uma edição do <mark class=\"r-lima\"><b>Conversa com Diretores</b>,</mark> um momento de aproximação entre a alta liderança e os colaboradores da cooperativa.</p><p>O encontro trouxe reflexões sobre os desafios atuais, as perspectivas para o futuro e a contribuição de cada colaborador para o crescimento da organização. Saúde suplementar, desenvolvimento de carreira e inovação também estiveram em pauta.</p><p>Em clima aberto e descontraído, líderes e equipes compartilharam experiências e conhecimentos, reforçando que os resultados do Grupo são construídos com diálogo e em conjunto.</p>",
+     "botoes": [],
+     "destaque": null
+    },
+    {
+     "id": "xi4nfqsz",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "Serviços Próprios",
+     "titulo": "Nossa assistência oncológica está cada vez mais forte! ",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>A partir de 22/01/2027, com a reorganização da rede assistencial, o Serviço de Terapia Infusional Oncológico, hoje realizado no Centro Oncológico do Triângulo (COT), passará a ser direcionado ao Espaço de Saúde Oncologia Unimed Uberlândia.&nbsp;&nbsp;</p><p><b>Como será a transição?&nbsp;&nbsp;</b></p><p>Ela será organizada e respeitará os tratamentos em andamento: os ciclos atuais serão concluídos no prestador, e as próximas infusões acontecerão no Espaço de Saúde Oncologia, com a manutenção do acompanhamento pelo médico assistente.&nbsp;&nbsp;</p><p><b>Por que você precisa saber disso?&nbsp;&nbsp;</b></p><p>Porque informação também é cuidado! Todos os colaboradores devem estar preparados para esclarecer as dúvidas iniciais de beneficiários, familiares e pessoas próximas, sempre com base nas orientações oficiais. Em caso de questionamentos específicos, direcione a pessoa às equipes responsáveis.&nbsp;&nbsp;</p><p><b></b><b></b><b></b><b></b><mark class=\"r-azul\"><b>Importante: </b>esta mudança não afeta o serviço de Radioterapia do COT, que continua integrando a nossa rede.&nbsp;</mark></p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<p><b>Informações do local:</b></p><p>📍 Espaço de Saúde Oncologia&nbsp;&nbsp;<br> R. Waldomira Rezende, 370 – Santa Mônica&nbsp;&nbsp;<br> 📞 (34) 3293-3334&nbsp; &nbsp;&nbsp;</p>",
+      "cor": "azul"
+     }
+    },
+    {
+     "id": "x7o66gng",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "",
+     "titulo": "",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>Seguimos fortalecendo nossa estrutura e o compromisso de cuidar de cada beneficiário. Em caso de dúvidas, nossa equipe está à disposição.&nbsp; &nbsp;&nbsp;</p>",
+     "botoes": [
+      {
+       "texto": "FAQ: principais dúvidas",
+       "url": "https://mktcomunicacao.aflip.in/faq-transicaoassistencia.html",
+       "cor": "contorno"
+      }
+     ],
      "destaque": null
     },
     {
@@ -96,33 +253,268 @@
      "categorias": [
       {
        "nome": "Trilhas Técnicas",
-       "icone": "quadro"
+       "icone": "quadro",
+       "itens": [
+        {
+         "id": "xm7jaray",
+         "titulo": "Trilhas Técnicas Administrativo e Vendas ",
+         "disposicao": "acima",
+         "midias": [
+          {
+           "url": "imagens/01d35fd06527bbed.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/ef6dc80b3e692ebd.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/247f898cad55dd7b.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/7fbc4625b3cd56e9.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/589adb245aa7953f.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/010a19e549019656.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/007397f6046f46b8.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/697ea03600e27475.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          }
+         ],
+         "texto": "<p><b><mark class=\"r-amarelo\">Trilha Técnica Administrativa - Comunicação assertiva e não violenta.&nbsp;</mark></b></p><p>Nos dias 25 e 26 de novembro, quatro turmas participaram do treinamento com o palestrante Giovan, da OCEMG, desenvolvendo competências essenciais para a área.&nbsp;&nbsp;<br><br></p><p><b></b><mark class=\"r-laranja\"><b>Trilhas Técnicas de vendas - Relacionamento com o cliente e metodologias de&nbsp;&nbsp;</b><b>Fidelização.&nbsp;</b></mark><b></b></p><p>\n\nNo dia 13 de novembro, duas turmas participaram do treinamento com o palestrante Olegário, da OCEMG, aprimorando o conhecimento do time de vendas.</p>",
+         "botoes": [],
+         "destaque": null
+        }
+       ]
       },
       {
        "nome": "Ser Líder",
-       "icone": "grafico"
+       "icone": "grafico",
+       "itens": [
+        {
+         "id": "xbinqo4h",
+         "titulo": "Encerramento Potencial Líder",
+         "disposicao": "esquerda",
+         "midias": [
+          {
+           "url": "imagens/37533fb2a18eb7ba.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/5ed7854b9f1d1d0a.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/de707aa0951630f4.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          }
+         ],
+         "texto": "<p>Celebramos o encerramento da turma Potencial Líder do Programa Potencial Sucessor, criado por Gente e Gestão.</p><p>O programa identifica profissionais com resultados consistentes e os prepara para posições de maior responsabilidade\n\n. Ele possui trilhas de desenvolvimento que seguem as competências esperadas em cada nível: <b><mark class=\"r-verde\">Potencial Líder, Potencial&nbsp;Gerente e Potencial Diretor.&nbsp;</mark></b></p><p>O ciclo 2025/2026, em todas as modalidades, teve <strong>25 participantes, mais de 100 horas de desenvolvimento e 5 promoções</strong> ao longo do percurso. A jornada incluiu:</p><ul><li>devolutivas de assessment sobre estilos de liderança;</li><li>workshop de Inteligência Emocional na Formação do Líder;</li><li>conversas individuais de desenvolvimento, conectadas ao PDI;</li><li>encontros presenciais sobre Visão Estratégica e Sistêmica e Mindset de Gestão por Indicadores.</li></ul><p>Cada participante saiu ainda com uma ação de desenvolvimento voltada à sua preparação como sucessor. <b><mark class=\"r-verde\">Parabéns, Potenciais Líderes!</mark></b></p>",
+         "botoes": [],
+         "destaque": null
+        }
+       ]
       },
       {
-       "nome": "Novidades",
-       "icone": "camadas"
+       "nome": "Exploradores do Conhecimento",
+       "icone": "trofeu",
+       "itens": [
+        {
+         "id": "xne17c47",
+         "titulo": " Workshop Inovação na Prática",
+         "disposicao": "esquerda",
+         "midias": [
+          {
+           "url": "imagens/5c5d88ba042f0784.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/1f00f363e499ec58.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/1f83e3d2c569720e.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/d72931dd95527e71.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/00a79322d824ed5a.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          }
+         ],
+         "texto": "<p>No dia 27 de novembro, dando início ao quarto trimestre do Programa Exploradores do Conhecimento, foi realizado o workshop \"Inovação na Prática\", conduzido pelo nosso colaborador Matheus Maia, Analista de Projetos e Processos.&nbsp;</p><p>Durante o encontro, os participantes tiveram a oportunidade de conhecer e discutir a aplicação da <b><mark class=\"r-lima\"><mark class=\"r-laranja\">metodologia Jet Ski </mark></mark></b>no contexto do Grupo, explorando sua utilização como uma ferramenta para apoiar as áreas na identificação de&nbsp; oportunidades de melhoria e na construção de soluções ágeis para os desafios enfrentados nas operações.</p>",
+         "botoes": [],
+         "destaque": null
+        }
+       ]
       },
       {
        "nome": "Cultura",
-       "icone": "cultura"
-      }
-     ],
-     "itens": [
+       "icone": "cultura",
+       "itens": []
+      },
       {
-       "id": "xm7jaray",
-       "categoria": "Nova categoria",
-       "titulo": "",
-       "disposicao": "esquerda",
-       "midias": [],
-       "texto": "",
-       "botoes": [],
-       "destaque": null
+       "nome": "Jovem Aprendizes",
+       "icone": "pessoas",
+       "itens": [
+        {
+         "id": "x7vdfyu2",
+         "titulo": "Encontro dos Jovens Aprendiz ",
+         "disposicao": "direita",
+         "midias": [
+          {
+           "url": "imagens/7a239b52bc83cc6d.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          },
+          {
+           "url": "imagens/0a5e44a815070419.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          }
+         ],
+         "texto": "<p>Neste mês de novembro, tivemos um momento de conversa e reflexão sobre saúde mental, conduzido por Luiza Abadia, que já atuou no acompanhamento e desenvolvimento de jovens aprendizes.&nbsp;</p><p>O encontro abordou a importância de reconhecer emoções, desenvolver estratégias&nbsp; para lidar com a ansiedade e fortalecer hábitos de autocuidado. O tema se torna ainda mais relevante neste período do ano, quando muitos jovens enfrentam desafios como vestibulares, ENEM, escolhas acadêmicas e definições relacionadas ao futuro profissional. Durante o treinamento, também foi apresentada a importância de buscar apoio, manter o equilíbrio entre responsabilidades e cuidar da saúde mental&nbsp;</p>",
+         "botoes": [],
+         "destaque": null
+        }
+       ]
       }
      ]
+    },
+    {
+     "id": "xn92ctgm",
+     "tipo": "noticia",
+     "menu": "eventos",
+     "secao": "Hackathon Unimed Uberlândia 2026",
+     "titulo": "Hackathon da Saúde: dois dias de ideias e conexões",
+     "disposicao": "direita",
+     "midias": [
+      {
+       "url": "https://www.instagram.com/reel/Dfp5io8lftA/?utm_source=ig_web_button_share_sheet",
+       "legenda": "",
+       "tipo": "video"
+      }
+     ],
+     "texto": "<p>No último mês, profissionais de diversas áreas se reuniram no Hackathon da Saúde para encontrar as melhores soluções para o setor. Com o apoio do nosso comitê de inovação e da equipe do Sebrae, as melhores propostas foram refinadas, avaliadas e premiadas.</p><p>Foram dois dias de muito conhecimento e desenvolvimento, em que os participantes trocaram experiências e conheceram mais sobre a Unimed Uberlândia.</p><p><b><mark class=\"r-verde\">E tivemos participantes que são colaboradores!</mark></b> Agradecemos a todos pela participação.</p>",
+     "botoes": [],
+     "destaque": null
+    },
+    {
+     "id": "xf5e0971",
+     "tipo": "noticia",
+     "menu": "eventos",
+     "secao": "Conecta RH",
+     "titulo": "Conecta RH: nossas boas práticas inspiram outras cooperativas",
+     "disposicao": "direita",
+     "midias": [
+      {
+       "url": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7531673233008435200?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicação incorporada\"></iframe>",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
+     "texto": "<p>Nos dias 18 e 19 de novembro, estávamos presentes no <b>Conecta RH,</b>&nbsp;evento promovido pela Unimed Federação Minas em Belo Horizonte para a troca de experiências entre profissionais de RH das cooperativas mineiras.</p><p>Fomos convidados a apresentar dois cases, selecionados pela Federação como práticas que podem inspirar o Sistema Unimed: <mark class=\"r-lima\"><b>Gestão de Performance</b>,</mark> com Erica Santana de Lima, coordenadora de RH, e o<mark class=\"r-verde\"><b>Programa de Diversidade e Inclusão,</b> </mark>com Catarina Ribeiro, especialista de Gente e Gestão. Também compartilhamos experiências sobre desenvolvimento de pessoas, feedback, gestão por competências e uma cultura alinhada ao Jeito de Cuidar.</p><p>Confira os depoimentos das nossas colaboradoras que nos representaram nesse evento:</p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<p><b>\"As trocas que tivemos durante o evento foram muito enriquecedoras. Além de compartilhar nossa experiência, também aprendemos com a realidade de outras cooperativas e fortalecemos conexões importantes para o Sistema Unimed.\" </b>Erica Santana de Lima</p><p><br></p><p><b>&nbsp; &nbsp;\"Mais do que apresentar iniciativas, mostramos como a diversidade vem sendo incorporada à estratégia, à liderança e aos processos da cooperativa. Esse reconhecimento reforça a importância de continuarmos avançando nessa agenda de forma coletiva.\"</b> Catarina Ribeiro</p>",
+      "cor": "petroleo"
+     }
+    },
+    {
+     "id": "xa5rashy",
+     "tipo": "noticia",
+     "menu": "",
+     "secao": "",
+     "titulo": "",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>Parabéns à equipe de Gente e Gestão, às lideranças e aos colaboradores que fortalecem nossa cultura todos os dias!</p>",
+     "botoes": [],
+     "destaque": null
+    },
+    {
+     "id": "x02ff46s",
+     "tipo": "noticia",
+     "menu": "eventos",
+     "secao": "Guardiões",
+     "titulo": "9º Fórum do Programa Guardiões",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>O 9º Fórum do Programa Guardiões, em 24/11, foi um encontro cheio de trocas, reflexões e aprendizados. Veja alguns dos assuntos:</p><ul><li><strong>Núcleo de Auditoria:</strong> a nova estrutura e como cada linha atua em paralelo, com uma só missão.</li><li><strong>Nossa cultura em 2026:</strong> o que construímos de bom e o que merece espaço em 2027.</li><li><strong>Destinação do Imposto de Renda:</strong> como destinar parte do IR a projetos sociais apoiados pelo Instituto Unimed. Bora bater a meta?</li><li><strong>Case \"Regina George\":</strong> a atenção às informações compartilhadas no ambiente corporativo e o impacto que podem causar.</li><li><strong>Materialidade e emissões:</strong> o processo de materialidade, a construção da matriz e o resultado do inventário de gases de efeito estufa.</li></ul><p><br></p>",
+     "botoes": [],
+     "destaque": {
+      "texto": "<p><b>Ficou curioso(a)? </b>Converse com o(a) Guardião(ã) da sua área!</p>",
+      "cor": "verde"
+     }
+    },
+    {
+     "id": "x89jfzt5",
+     "tipo": "noticia",
+     "menu": "eventos",
+     "secao": "Encontro de Líderes",
+     "titulo": "Encontro de Líderes: cultura que vira ação",
+     "disposicao": "direita",
+     "midias": [
+      {
+       "url": "imagens/a5e0f9ee44a05068.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/6149ebf3cc44a2d5.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/a57be3111e82bed3.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/632675884c3fb68f.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      },
+      {
+       "url": "imagens/6b2202be2dab21d7.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
+     "texto": "<p>A cultura ganha significado quando é vivida, compartilhada e transformada em ações concretas. Com esse propósito, promovemos um evento que contou com cerca de <b>50 líderes do Grupo </b>para falarmos sobre liderança, colaboração entre áreas, propósito e os desafios da nossa realidade.</p><p>Em times multidisciplinares, eles construíram <strong>8 iniciativas</strong> para desafios reais da organização. Muitas podem ser implementadas com baixo ou nenhum custo, apoiadas em colaboração, protagonismo e compromisso.&nbsp;</p><p>O encontro reforçou um princípio essencial para nosso Grupo: uma cultura sólida é construída diariamente por líderes que inspiram pelo exemplo, promovem conexões, estimulam a cooperação e transformam desafios em oportunidades de evolução coletiva.&nbsp;</p><p>O workshop também marcou o encerramento do ciclo 2026 do Programa Liderar Unimed, concluindo uma jornada de desenvolvimento e a formação de lideranças cada vez mais preparadas para cuidar de pessoas, gerar resultados e construir o futuro da nossa cooperativa.&nbsp;</p><p><b><mark class=\"r-lima\">Seguimos construindo, juntos, o nosso Jeito de cuidar!&nbsp;&nbsp;</mark></b></p>",
+     "botoes": [],
+     "destaque": null
     },
     {
      "id": "x1i8fyxe",
@@ -132,9 +524,89 @@
      "cor": "petroleo",
      "titulo": "A equipe está crescendo",
      "subtitulo": "Tem gente nova na casa!",
-     "mes": "Janeiro",
+     "mes": "Novembro",
      "mostrarLogo": false,
-     "pessoas": [],
+     "pessoas": [
+      {
+       "nome": "ANA CLARA BIANQUINE GUIMARÃES SILVA",
+       "cargo": "ASSISTENTE ADMINISTRATIVO",
+       "foto": "imagens/848cbea4ed5dd66d.jpg"
+      },
+      {
+       "nome": "FABIOLA FERREIRA MENDES",
+       "cargo": "ASSISTENTE SOCIAL",
+       "foto": "imagens/7ba3dcc2b34a1c01.jpg"
+      },
+      {
+       "nome": "GUILHERME MELLO SAMORANO",
+       "cargo": "CONSULTOR DE VENDAS",
+       "foto": "imagens/be3fe8ec00a9593e.jpg"
+      },
+      {
+       "nome": "JULIA GRACIELI TEIXEIRA FERNANDES",
+       "cargo": "ASSISTENTE DE CONTAS MÉDICAS",
+       "foto": "imagens/22fe0fb87c99e282.jpg"
+      },
+      {
+       "nome": "KARINA DE FREITAS LIMAS PINHO",
+       "cargo": "ASSISTENTE ADMINISTRATIVO",
+       "foto": "imagens/fd33b3ce5d2b0220.jpg"
+      },
+      {
+       "nome": "LAURA SILVA REIS",
+       "cargo": "ANALISTA DE COMUNICAÇÃO PL",
+       "foto": "imagens/2a59fad30981e94e.jpg"
+      },
+      {
+       "nome": "LORENA ARAUJO SILVA",
+       "cargo": "ASSISTENTE COMERCIAL",
+       "foto": "imagens/639717fe6b587386.jpg"
+      },
+      {
+       "nome": "LUCAS PEREIRA DA SILVA",
+       "cargo": "AUDITOR PL",
+       "foto": "imagens/e897095b5de56fe4.jpg"
+      },
+      {
+       "nome": "LUDMILLA ANDRADE SILVA",
+       "cargo": "ENFERMEIRO(A) ASSISTENCIAL",
+       "foto": "imagens/fafb17e0b4ae9726.jpg"
+      },
+      {
+       "nome": "MEIRE ELEN PEREIRA DE SOUZA RODRIGUES",
+       "cargo": "ANALISTA DE OUVIDORIA JR",
+       "foto": "imagens/a391326c885e3ae9.jpg"
+      },
+      {
+       "nome": "NIKOLLE CRISTHINI SANTANA SILVA",
+       "cargo": "TÉCNICO DE ENFERMAGEM",
+       "foto": "imagens/e405015f1909ad78.jpg"
+      },
+      {
+       "nome": "SUELLE RAMOS DA SILVA",
+       "cargo": "ATENDENTE",
+       "foto": "imagens/979061acbe931b56.jpg"
+      }
+     ],
+     "secao": "Teste"
+    },
+    {
+     "id": "x2s63vcd",
+     "tipo": "pessoas",
+     "variante": "novos",
+     "menu": "gestao",
+     "cor": "petroleo",
+     "titulo": "",
+     "subtitulo": "",
+     "mes": "",
+     "mostrarLogo": true,
+     "pessoas": [
+      {
+       "nome": "WESLAINE DE SOUZA NUNES SOARES",
+       "cargo": "ATENDENTE",
+       "foto": "imagens/e19306710677457b.jpg"
+      }
+     ],
      "secao": "Teste"
     }
    ],
