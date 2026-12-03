@@ -36,7 +36,7 @@
     novaK: function () { return CR.b64(crypto.getRandomValues(new Uint8Array(32))); }
   };
   var ENVIADAS_KEY = 'boletim-montador-imagens';
-  var MAX_MIDIAS = 10, MAX_PESSOAS = 12;
+  var MAX_MIDIAS = 10, MAX_PESSOAS = 15;
 
   var S = { dados: null, selId: null, abertos: {}, gh: {}, previa: true, prevModo: 'desktop', rolarPara: null, sessao: null };
 
@@ -96,7 +96,7 @@
     noticia: { nome: 'Notícia', desc: 'Nome da seção, título, foto ou vídeo, texto, botões e destaque.', novo: function () { return { id: uid(), tipo: 'noticia', menu: 'acontece', secao: 'Acontece na Unimed Uberlândia', titulo: '', disposicao: 'esquerda', midias: [], texto: '', botoes: [], destaque: null }; } },
     gestao: { nome: 'Gente e Gestão', desc: 'Notícias separadas por categoria, com menu próprio.', novo: function () { return { id: uid(), tipo: 'gestao', menu: 'gestao', secao: 'Gente e Gestão', categorias: [{ nome: 'Trilhas Técnicas', icone: 'quadro', itens: [MODELOS.itemGestao()] }, { nome: 'Ser Líder', icone: 'grafico', itens: [] }, { nome: 'Novidades', icone: 'camadas', itens: [] }, { nome: 'Cultura', icone: 'cultura', itens: [] }] }; } },
     caixas: { nome: 'Caixas com destaque', desc: 'Retângulos com uma marca no início e o texto ao lado (ex.: Giro ESG).', novo: function () { return { id: uid(), tipo: 'caixas', menu: '', secao: 'Giro ESG', cor: 'verde', itens: [{ marca: 'E', texto: '', link: '', linkTexto: 'Leia mais' }, { marca: 'S', texto: '', link: '', linkTexto: 'Leia mais' }, { marca: 'G', texto: '', link: '', linkTexto: 'Leia mais' }] }; } },
-    novos: { nome: 'Gente nova', desc: 'Cabeçalho com título e mês, fotos com nome e cargo (até 12).', novo: function () { return { id: uid(), tipo: 'pessoas', variante: 'novos', menu: 'gentenova', cor: 'verde', titulo: 'A equipe está crescendo', subtitulo: 'Tem gente nova na casa!', mes: mesExtenso(), mostrarLogo: false, pessoas: [] }; } },
+    novos: { nome: 'Gente nova', desc: 'Cabeçalho com título e mês, fotos com nome e cargo (até 15).', novo: function () { return { id: uid(), tipo: 'pessoas', variante: 'novos', menu: 'gentenova', cor: 'verde', titulo: 'A equipe está crescendo', subtitulo: 'Tem gente nova na casa!', mes: mesExtenso(), mostrarLogo: false, pessoas: [] }; } },
     lideres: { nome: 'Novos líderes', desc: 'Mesma estrutura, outra cor e a marca do Grupo.', novo: function () { return { id: uid(), tipo: 'pessoas', variante: 'lideres', menu: 'gentenova', cor: 'petroleo', titulo: 'Novos líderes na casa', subtitulo: 'Boas-vindas à liderança!', mes: mesExtenso(), mostrarLogo: true, pessoas: [] }; } }
   };
 
@@ -705,7 +705,7 @@
           var q = s.split(/\t|;| [–—-] /); return { nome: (q[0] || '').trim(), cargo: (q.slice(1).join(' ') || '').trim(), foto: '' };
         });
         var vagas = MAX_PESSOAS - l.length;
-        if (novas.length > vagas) toast('O limite é 12 pessoas. Entraram as primeiras ' + vagas + '.');
+        if (novas.length > vagas) toast('O limite é 15 pessoas. Entraram as primeiras ' + vagas + '.');
         Array.prototype.push.apply(l, novas.slice(0, vagas));
         por(edAtual(), p, l); salvar(); renderEditor(); previa(true); fechar();
       });
@@ -775,6 +775,50 @@
   }
 
   var publicando = false;
+  // Commit único pela API Git do GitHub: cria blobs, monta a árvore, faz o commit e move a branch.
+  function commitUnico(imagens, dadosB64, mensagem, tentativas) {
+    var ramo = S.gh.branch || 'main';
+    var falha = function (r) { var e = new Error('git ' + r.status); e.resposta = r; throw e; };
+    var commitAtual, arvoreAtual;
+    return gh('GET', '/git/ref/heads/' + encodeURIComponent(ramo)).then(function (r) {
+      if (!r.ok) falha(r);
+      commitAtual = r.corpo.object.sha;
+      return gh('GET', '/git/commits/' + commitAtual);
+    }).then(function (r) {
+      if (!r.ok) falha(r);
+      arvoreAtual = r.corpo.tree.sha;
+      // pula imagens que já estão no repositório
+      return gh('GET', '/git/trees/' + arvoreAtual + '?recursive=1');
+    }).then(function (r) {
+      var existentes = {};
+      if (r.ok) (r.corpo.tree || []).forEach(function (t) { existentes[t.path] = 1; });
+      var novas = imagens.filter(function (im) { return !existentes[caminho(im.caminho)]; });
+      var blobs = novas.map(function (im) { return { path: caminho(im.caminho), base64: im.base64 }; });
+      blobs.push({ path: caminho('dados.json'), base64: dadosB64 });
+      return blobs.reduce(function (p, b) {
+        return p.then(function (lista) {
+          return gh('POST', '/git/blobs', { content: b.base64, encoding: 'base64' }).then(function (rb) {
+            if (!rb.ok) falha(rb);
+            lista.push({ path: b.path, mode: '100644', type: 'blob', sha: rb.corpo.sha });
+            return lista;
+          });
+        });
+      }, Promise.resolve([]));
+    }).then(function (arvore) {
+      return gh('POST', '/git/trees', { base_tree: arvoreAtual, tree: arvore });
+    }).then(function (r) {
+      if (!r.ok) falha(r);
+      return gh('POST', '/git/commits', { message: mensagem, tree: r.corpo.sha, parents: [commitAtual] });
+    }).then(function (r) {
+      if (!r.ok) falha(r);
+      return gh('PATCH', '/git/refs/heads/' + encodeURIComponent(ramo), { sha: r.corpo.sha, force: false });
+    }).then(function (r) {
+      // alguém publicou no meio do caminho: refaz em cima da versão nova
+      if (r.status === 422 && tentativas < 3) return commitUnico(imagens, dadosB64, mensagem, tentativas + 1);
+      return r;
+    }).catch(function (e) { if (e.resposta) return e.resposta; throw e; });
+  }
+
   function sincronizar(msgOk) {
     if (publicando) return;
     if (!ghPronto()) {
@@ -788,28 +832,16 @@
       return;
     }
     publicando = true; toast('Enviando para o site…', 60000);
-    var enviadas = {};
-    try { enviadas = JSON.parse(localStorage.getItem(ENVIADAS_KEY)) || {}; } catch (e) { enviadas = {}; }
+    // Tudo vai num commit só (imagens novas + dados.json): o site é publicado uma vez por envio.
     prepararSite().then(function (d) {
       var dataUrls = [];
       walk(d, function (v) { if (/^data:image\//.test(v) && dataUrls.indexOf(v) < 0) dataUrls.push(v); return v; });
       var mapa = {};
-      return dataUrls.reduce(function (p, u) {
-        return p.then(function () {
-          return hash(u).then(function (h) {
-            var nome = 'imagens/' + h + '.jpg';
-            mapa[u] = nome;
-            if (enviadas[S.gh.repo + ':' + nome]) return;
-            return putArquivo(nome, u.split(',')[1], 'Imagem do boletim').then(function (r) {
-              if (!r.ok) throw new Error('img ' + r.status);
-              enviadas[S.gh.repo + ':' + nome] = 1;
-            });
-          });
-        });
-      }, Promise.resolve()).then(function () {
-        try { localStorage.setItem(ENVIADAS_KEY, JSON.stringify(enviadas)); } catch (e) { /* noop */ }
+      return Promise.all(dataUrls.map(function (u) { return hash(u).then(function (h) { mapa[u] = 'imagens/' + h + '.jpg'; }); })).then(function () {
         walk(d, function (v) { return mapa[v] || v; });
-        return putArquivo('dados.json', b64utf8(JSON.stringify(d, null, 1)), 'Boletim: atualização pelo montador' + (S.sessao ? ' · ' + S.sessao.nome : ''));
+        return commitUnico(dataUrls.map(function (u) { return { caminho: mapa[u], base64: u.split(',')[1] }; }),
+          b64utf8(JSON.stringify(d, null, 1)),
+          'Boletim: atualização pelo montador' + (S.sessao ? ' · ' + S.sessao.nome : ''), 1);
       });
     }).then(function (r) {
       publicando = false;

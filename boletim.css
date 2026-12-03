@@ -232,8 +232,8 @@ mark.r-verde{background:#d6efe2}mark.r-lima{background:#e6f2bf}mark.r-laranja{ba
 .bl-grade{display:grid;justify-content:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;padding:44px 0 8px}
 .bl-grade.so1{grid-template-columns:minmax(0,220px)}
 .bl-grade.so2{grid-template-columns:repeat(2,minmax(0,220px))}
-@media (min-width:900px){.bl-grade.mais{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:560px){.bl-grade,.bl-grade.mais{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+@media (min-width:900px){.bl-grade.mais{grid-template-columns:repeat(4,minmax(0,1fr))}.bl-grade.cinco{grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 18px}}
+@media (max-width:560px){.bl-grade,.bl-grade.mais,.bl-grade.cinco{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
 .bl-pessoa{text-align:center}
 .bl-foto{position:relative;width:min(128px,100%);aspect-ratio:1;margin:0 auto 14px;border-radius:18px;overflow:hidden;background:var(--p-verde)}
 .bl-foto img{width:100%;height:100%;object-fit:cover}

@@ -102,7 +102,7 @@ O site atualiza cerca de um minuto depois de cada envio (a automação roda sozi
 | Notícia | Nome da seção, título, foto ou vídeo (1 = inteira, 2 = lado a lado, 3 a 10 = slide), texto com negrito, link e marcador, caixa de destaque e botões. |
 | Gente e Gestão | Notícias separadas por categorias editáveis, com menu próprio. |
 | Caixas com destaque | Retângulos com uma marca no início e o texto ao lado (ex.: Giro ESG). |
-| Gente nova | Cabeçalho com título, subtítulo e mês, fotos com nome e cargo (até 12). |
+| Gente nova | Cabeçalho com título, subtítulo e mês, fotos com nome e cargo (até 15). |
 | Novos líderes | Mesma estrutura, outra cor e a faixa com a marca do Grupo. |
 
 ## Backup e segurança

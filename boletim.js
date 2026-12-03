@@ -271,9 +271,9 @@
   function blocoPessoas(b, an) {
     var lideres = b.variante === 'lideres';
     var cor = b.cor || (lideres ? 'petroleo' : 'verde');
-    var pessoas = (b.pessoas || []).filter(function (p) { return p && (p.nome || p.foto); }).slice(0, 12);
+    var pessoas = (b.pessoas || []).filter(function (p) { return p && (p.nome || p.foto); }).slice(0, 15);
     var n = pessoas.length;
-    var classeGrade = n === 1 ? ' so1' : n === 2 ? ' so2' : (n === 4 || n === 7 || n === 8 || n > 9 ? ' mais' : '');
+    var classeGrade = n === 1 ? ' so1' : n === 2 ? ' so2' : (n === 5 || n === 10 || n >= 13 ? ' cinco' : n === 4 || n === 7 || n === 8 || n > 9 ? ' mais' : '');
     var topo = '<div class="bl-pessoas-topo c-' + esc(cor) + '"><span class="bl-folha" aria-hidden="true"></span>' + (an ? botaoLink(an, b.titulo).replace('class="bl-link"', 'class="bl-link bl-link--claro"') : '') +
       '<h2>' + esc(b.titulo || '') + '</h2><div class="bl-pessoas-linha">' +
       (b.subtitulo ? '<span class="bl-pessoas-sub">' + esc(b.subtitulo) + '</span>' : '<span></span>') +
