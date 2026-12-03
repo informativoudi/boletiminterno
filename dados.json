@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T11:37:35.005Z",
+ "atualizado": "2026-12-03T12:16:40.721Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -22,9 +22,9 @@
    "rotulo": "novembro/26",
    "status": "online",
    "faixa": [
-    "PAUSA PARA O CAFÉ: TEREMOS EDIÇÃO ESPECIAL DE FIM DE ANO",
+    "PAUSA PARA O CAFÉ: EDIÇÃO ESPECIAL DE FIM DE ANO",
     "A UNIMED UBERLÂNDIA É GPTW PELA 8ª VEZ CONSECUTIVA",
-    "AVALIAÇÃO DE PERFOMANCE: DE 02/12 A 30/01  ",
+    "AVALIAÇÃO DE PERFOMANCE: DE 02/12 A 30/01. NÃO PERCA O PRAZO!",
     "SIGA O NOVO PERFIL DA POPVITA: @popvita_",
     "ATUALIZAÇÃO DO E-MAIL UNIMED: CADASTRE SEU E-MAIL NOS SERVIÇOS NÃO LIGADOS AO TRABALHO (WELLHUB, PLANO DE SAÚDE, PLANO ODONTOLÓGICO, ETC.)"
    ],
@@ -35,7 +35,7 @@
      {
       "icone": "☕",
       "titulo": "Pausa para o Café",
-      "texto": "<p>Preparamos uma edição especial do nosso encontro mensal. Já marque na sua agenda o dia <b>11/12, das 9h30 às 10h30,</b> e participe conosco.<br><br><mark class=\"r-lima\">Contamos com você!</mark></p>",
+      "texto": "<p>Preparamos uma edição especial do nosso encontro mensal. O convite já está na sua agenda<b>.</b></p><p><b><br></b></p><p><b><mark class=\"r-verde\">Contamos com você!</mark></b></p>",
       "cor": "lima",
       "link": "",
       "linkTexto": ""
@@ -49,18 +49,18 @@
       "linkTexto": "Participe!"
      },
      {
-      "icone": "❤️",
-      "titulo": " Dezembro Vermelho:",
-      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas.&nbsp;</p>",
-      "cor": "amarelo",
+      "icone": "🌍",
+      "titulo": "UNI ID ",
+      "texto": "<p><strong>O Uni ID está com inscrições abertas para novos integrantes!</strong> O grupo reúne colaboradores interessados em fortalecer a diversidade e a inclusão, contribuindo com reflexões, aprendizados e iniciativas que ajudam a construir um ambiente cada vez mais acolhedor e respeitoso.&nbsp;<br><br><b><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hfocUYfTi4xGksnIjfhOsplUQUNQR1VVSUtGVzNTREs2TkJNQjhQMUtFQS4u\" target=\"_blank\" rel=\"noopener\">Clique aqui, acesse o edital, conheça mais sobre o grupo e faça sua inscrição.&nbsp;</a></b></p><p><b><br></b></p><p><b><mark class=\"r-laranja\">Inscrições até o dia 09/12.</mark></b></p>",
+      "cor": "rosa",
       "link": "",
       "linkTexto": "Saiba mais"
      },
      {
-      "icone": "🌍",
-      "titulo": "UNI ID ",
-      "texto": "<p><b>Faça parte de um grupo que ajuda a fortalecer a diversidade e a inclusão na nossa organização.</b></p><p>O Uni ID é um espaço de troca, aprendizado e construção coletiva, onde diferentes perspectivas contribuem para reflexões e iniciativas que promovem um ambiente cada vez mais inclusivo!</p><p><b><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hfocUYfTi4xGksnIjfhOsplUQUNQR1VVSUtGVzNTREs2TkJNQjhQMUtFQS4u\" target=\"_blank\" rel=\"noopener\">Clique aqui, acesse o edital, conheça mais sobre o grupo e faça sua inscrição.&nbsp;</a></b></p><p><b><mark class=\"r-lima\">Inscrições até o dia 09/12.</mark></b></p>",
-      "cor": "rosa",
+      "icone": "❤️",
+      "titulo": " Dezembro Vermelho:",
+      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas.&nbsp;</p>",
+      "cor": "amarelo",
       "link": "",
       "linkTexto": "Saiba mais"
      }
