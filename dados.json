@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T20:07:26.403Z",
+ "atualizado": "2026-12-03T20:15:25.076Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -91,7 +91,7 @@
      "menu": "acontece",
      "secao": "Doação de Sangue",
      "titulo": "Doação de Sangue: um gesto simples que salva vidas",
-     "disposicao": "esquerda",
+     "disposicao": "direita",
      "midias": [
       {
        "url": "https://youtube.com/shorts/ppkT98JJP4g?feature=share",
@@ -154,7 +154,7 @@
      "menu": "acontece",
      "secao": "PopVita",
      "titulo": "Nova rede social da PopVita",
-     "disposicao": "esquerda",
+     "disposicao": "direita",
      "midias": [
       {
        "url": "imagens/2931f238fece3587.jpg",
@@ -476,7 +476,7 @@
      "menu": "eventos",
      "secao": "Conecta RH",
      "titulo": "Conecta RH: nossas boas práticas inspiram outras cooperativas",
-     "disposicao": "direita",
+     "disposicao": "esquerda",
      "midias": [
       {
        "url": "imagens/4858b63b3e18c3c3.jpg",
@@ -551,7 +551,7 @@
      "menu": "eventos",
      "secao": "Encontro de Líderes",
      "titulo": "Encontro de Líderes: cultura que vira ação",
-     "disposicao": "direita",
+     "disposicao": "esquerda",
      "midias": [
       {
        "url": "imagens/a5e0f9ee44a05068.jpg",
