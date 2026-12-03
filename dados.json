@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T19:54:56.674Z",
+ "atualizado": "2026-12-03T20:05:29.185Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -22,7 +22,6 @@
    "rotulo": "novembro/26",
    "status": "online",
    "faixa": [
-    "PAUSA PARA O CAFÉ: EDIÇÃO ESPECIAL DE FIM DE ANO",
     "A UNIMED UBERLÂNDIA É GPTW PELA 8ª VEZ CONSECUTIVA",
     "AVALIAÇÃO DE PERFOMANCE: DE 02/12 A 30/01. NÃO PERCA O PRAZO!",
     "SIGA O NOVO PERFIL DA POPVITA: @popvita_",
@@ -32,14 +31,6 @@
     "titulo": "Informes Gerais: comece por aqui!",
     "subtitulo": "Confira os destaques, participe das iniciativas e aproveite as oportunidades preparadas para você.",
     "cards": [
-     {
-      "icone": "☕",
-      "titulo": "Pausa para o Café",
-      "texto": "<p>Preparamos uma edição especial do nosso encontro mensal. O convite já está na sua agenda<b>.</b></p><p><b><br></b></p><p><b><mark class=\"r-verde\">Contamos com você!</mark></b></p>",
-      "cor": "lima",
-      "link": "",
-      "linkTexto": ""
-     },
      {
       "icone": "🧠",
       "titulo": " Quiz do Boletim:",
