@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T12:16:40.721Z",
+ "atualizado": "2026-12-03T14:43:07.565Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -81,9 +81,18 @@
        "tipo": "imagem"
       }
      ],
-     "texto": "<p>A Unimed Uberlândia .....</p>",
-     "botoes": [],
-     "destaque": null
+     "texto": "<p>Temos um motivo especial para celebrar: o Grupo Unimed Uberlândia conquistou, mais uma vez, a certificação <b><mark class=\"r-lima\">Great Place to Work (GPTW)!</mark></b></p><p>Esse reconhecimento reflete a percepção dos próprios colaboradores e reforça o que construímos diariamente por meio da confiança, do respeito, da colaboração e do desenvolvimento das pessoas. É a confirmação de que o Jeito de Cuidar também está presente dentro da nossa cooperativa, em cada relação, iniciativa e conquista.</p><p>E para celebrar esse momento, nossos diretores prepararam uma mensagem especial. Clique no botão abaixo e assista ao vídeo.&nbsp;</p>",
+     "botoes": [
+      {
+       "texto": "Clique aqui e assista ao vídeo. ",
+       "url": "https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiNDE0OTYzMTQ3NDMzNTc0NCJ9?trk_copy_link=V2",
+       "cor": "petroleo"
+      }
+     ],
+     "destaque": {
+      "texto": "<p>Afinal, essa conquista pertence a todos que fazem parte do Grupo.</p>",
+      "cor": "verde"
+     }
     },
     {
      "id": "xfuh6kky",
