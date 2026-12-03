@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-02T20:22:45.954Z",
+ "atualizado": "2026-12-03T11:37:35.005Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -58,8 +58,8 @@
      },
      {
       "icone": "🌍",
-      "titulo": "UNI ID",
-      "texto": "<p><b>Faça parte de um grupo que ajuda a fortalecer a diversidade e a inclusão na nossa organização.</b></p><p>O Uni ID é um espaço de troca, aprendizado e construção coletiva, onde diferentes perspectivas contribuem para reflexões e iniciativas que promovem um ambiente cada vez mais inclusivo!</p><p><b><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hfocUYfTi4xGksnIjfhOsplUQUNQR1VVSUtGVzNTREs2TkJNQjhQMUtFQS4u\" target=\"_blank\" rel=\"noopener\">Clique aqui, acesse o edital, conheça mais sobre o grupo e faça sua inscrição.&nbsp;</a></b></p>",
+      "titulo": "UNI ID ",
+      "texto": "<p><b>Faça parte de um grupo que ajuda a fortalecer a diversidade e a inclusão na nossa organização.</b></p><p>O Uni ID é um espaço de troca, aprendizado e construção coletiva, onde diferentes perspectivas contribuem para reflexões e iniciativas que promovem um ambiente cada vez mais inclusivo!</p><p><b><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hfocUYfTi4xGksnIjfhOsplUQUNQR1VVSUtGVzNTREs2TkJNQjhQMUtFQS4u\" target=\"_blank\" rel=\"noopener\">Clique aqui, acesse o edital, conheça mais sobre o grupo e faça sua inscrição.&nbsp;</a></b></p><p><b><mark class=\"r-lima\">Inscrições até o dia 09/12.</mark></b></p>",
       "cor": "rosa",
       "link": "",
       "linkTexto": "Saiba mais"
@@ -102,7 +102,7 @@
      "texto": "<p>Em novembro, mês em que se comemora o <b><mark class=\"r-laranja\">Dia Nacional do Doador de Sangue (25/11),</mark></b> convidamos nossos colaboradores e toda a sociedade a reservar um espaço na agenda para uma ação que salva vidas.&nbsp;</p><p>Doar sangue é um gesto simples, seguro e essencial para a saúde coletiva. <strong><mark class=\"r-laranja\">Uma única doação pode ajudar até quatro vidas.</mark></strong>&nbsp;Já dá para ter uma noção da sua importância, né?</p><p>Como forma de agradecimento, os colaboradores que reservaram um tempo para doar receberam uma lembrancinha simbólica. E mais uma vez, a cada um, o nosso muito obrigado!</p><p><strong>E tem mais:</strong>&nbsp;a nossa colaboradora Andrielly Antunes tem uma relação especial com a doação de sangue. Dê o play e conheça a história dela!&nbsp;&nbsp;</p>",
      "botoes": [],
      "destaque": {
-      "texto": "<strong>Sempre é tempo de doar, e ainda dá tempo neste ano!</strong> Procure o Hemocentro de Uberlândia e doe você também.&nbsp;&nbsp;",
+      "texto": "<strong>Lembre-se:<mark class=\"r-amarelo\"> sempre é tempo de doar, e ainda dá tempo neste ano!</mark></strong> Procure o Hemocentro de Uberlândia e doe você também.&nbsp;&nbsp;",
       "cor": "laranja"
      }
     },
@@ -382,7 +382,23 @@
       {
        "nome": "Cultura",
        "icone": "cultura",
-       "itens": []
+       "itens": [
+        {
+         "id": "xwfgeq6x",
+         "titulo": "“Mãos que Cuidam, Corpos que Merecem Cuidado”",
+         "disposicao": "esquerda",
+         "midias": [
+          {
+           "url": "imagens/308d9be247796bc8.jpg",
+           "legenda": "",
+           "tipo": "imagem"
+          }
+         ],
+         "texto": "<p>Durante o mês de novembro, convidamos nossos colaboradores a refletir sobre como cuidado, saúde e pertencimento estão diretamente ligados às experiências de cada pessoa.</p><p>Com o tema <strong>“Mãos que Cuidam, Corpos que Merecem Cuidado”</strong>, a campanha trouxe reflexões sobre saúde, cuidado, equidade e representatividade, ampliando o olhar sobre como diferentes vivências podem impactar a forma de acessar, receber e oferecer cuidado.</p><p>Para encerrar o mês, nossas colaboradoras gravaram um vídeo que nos convida à reflexão: como diferentes vivências podem influenciar a forma de perceber, receber e oferecer cuidado? <a href=\"https://engage.cloud.microsoft/main/org/unimeduberlandia.coop.br/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiNDEzNTE1MDI5MjI5NTY4MCJ9?trk_copy_link=V2\" target=\"_blank\" rel=\"noopener\">Clique aqui para conferir o vídeo e fazer parte também dessa reflexão.&nbsp;</a></p><p>Esperamos que os conteúdos tenham ampliado o conhecimento e reforçado a importância desse tema para todos nós. Que essa reflexão siga presente, diariamente, nas nossas rotinas.</p>",
+         "botoes": [],
+         "destaque": null
+        }
+       ]
       },
       {
        "nome": "Jovem Aprendizes",
@@ -426,9 +442,12 @@
        "tipo": "video"
       }
      ],
-     "texto": "<p>No último mês, profissionais de diversas áreas se reuniram no Hackathon da Saúde para encontrar as melhores soluções para o setor. Com o apoio do nosso comitê de inovação e da equipe do Sebrae, as melhores propostas foram refinadas, avaliadas e premiadas.</p><p>Foram dois dias de muito conhecimento e desenvolvimento, em que os participantes trocaram experiências e conheceram mais sobre a Unimed Uberlândia.</p><p><b><mark class=\"r-verde\">E tivemos participantes que são colaboradores!</mark></b> Agradecemos a todos pela participação.</p>",
+     "texto": "<p>No último mês, profissionais de diversas áreas se reuniram no Hackathon da Saúde para encontrar as melhores soluções para o setor. Com o apoio do nosso comitê de inovação e da equipe do Sebrae, as melhores propostas foram refinadas, avaliadas e premiadas.</p><p>Foram dois dias de muito conhecimento e desenvolvimento, em que os participantes trocaram experiências e conheceram mais sobre a Unimed Uberlândia.</p>",
      "botoes": [],
-     "destaque": null
+     "destaque": {
+      "texto": "<b>E teve gente da casa participando! </b>Aos nossos colaboradores e a todos que fizeram parte dessa experiência, o nosso muito obrigado.",
+      "cor": "verde"
+     }
     },
     {
      "id": "xf5e0971",
@@ -439,7 +458,7 @@
      "disposicao": "direita",
      "midias": [
       {
-       "url": "<iframe src=\"https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7531673233008435200?compact=1\" height=\"399\" width=\"504\" frameborder=\"0\" allowfullscreen=\"\" title=\"Publicação incorporada\"></iframe>",
+       "url": "imagens/4858b63b3e18c3c3.jpg",
        "legenda": "",
        "tipo": "imagem"
       }
@@ -471,7 +490,7 @@
      "titulo": "9º Fórum do Programa Guardiões",
      "disposicao": "texto",
      "midias": [],
-     "texto": "<p>O 9º Fórum do Programa Guardiões, em 24/11, foi um encontro cheio de trocas, reflexões e aprendizados. Veja alguns dos assuntos:</p><ul><li><strong>Núcleo de Auditoria:</strong> a nova estrutura e como cada linha atua em paralelo, com uma só missão.</li><li><strong>Nossa cultura em 2026:</strong> o que construímos de bom e o que merece espaço em 2027.</li><li><strong>Destinação do Imposto de Renda:</strong> como destinar parte do IR a projetos sociais apoiados pelo Instituto Unimed. Bora bater a meta?</li><li><strong>Case \"Regina George\":</strong> a atenção às informações compartilhadas no ambiente corporativo e o impacto que podem causar.</li><li><strong>Materialidade e emissões:</strong> o processo de materialidade, a construção da matriz e o resultado do inventário de gases de efeito estufa.</li></ul><p><br></p>",
+     "texto": "<p>O 9º Fórum do Programa Guardiões, em 24/11, foi um encontro cheio de trocas, reflexões e aprendizados. Veja alguns dos assuntos:</p><ul><li><strong>Núcleo de Auditoria:</strong> a nova estrutura e como cada linha atua em paralelo, com uma só missão.</li><li><strong>Nossa cultura em 2026:</strong> o que construímos de bom e o que merece espaço em 2027.</li><li><strong>Destinação do Imposto de Renda:</strong> como destinar parte do IR a projetos sociais apoiados pelo Instituto Unimed. Bora bater a meta?</li><li><strong>Case \"Regina George\":</strong> a atenção às informações compartilhadas no ambiente corporativo e o impacto que podem causar.</li><li><strong>Materialidade e emissões:</strong> o processo de materialidade, a construção da matriz e o resultado do inventário de gases de efeito estufa.</li></ul>",
      "botoes": [],
      "destaque": {
       "texto": "<p><b>Ficou curioso(a)? </b>Converse com o(a) Guardião(ã) da sua área!</p>",
