@@ -256,3 +256,25 @@ mark.r-verde{background:#d6efe2}mark.r-lima{background:#e6f2bf}mark.r-laranja{ba
 /* ---------- Estados ---------- */
 .bl-aviso{max-width:520px;margin:80px auto;padding:30px;text-align:center;color:var(--texto-suave);background:var(--fundo-suave);border-radius:var(--raio)}
 .bl-tarja-espelho{background:var(--laranja);color:#fff;text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px}
+
+/* ---------- Links diretos ---------- */
+.bl-secao-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bl-secao-topo .bl-secao-nome{margin-bottom:0}
+.bl-corpo-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bl-corpo-topo .bl-tag{margin-bottom:0}
+.bl-link{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e2e8dc;background:#fff;color:#5d6b62;border-radius:999px;padding:5px 11px 5px 9px;font-size:12px;font-weight:600;line-height:1;opacity:.75;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.bl-link:hover,.bl-link:focus-visible{opacity:1;border-color:var(--verde);color:var(--petroleo)}
+.bl-link:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.bl-link svg{color:var(--verde)}
+.bl-link.copiado{opacity:1;background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.bl-link.copiado svg{color:var(--lima)}
+.bl-pessoas-topo .bl-link{position:absolute;top:16px;right:16px}
+.bl-link--claro{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;opacity:.9}
+.bl-link--claro svg{color:var(--lima)}
+.bl-link--claro:hover{background:rgba(255,255,255,.24);border-color:#fff;color:#fff}
+.bl-ancora-menu{display:block;height:0;overflow:hidden}
+.bl-secao[id],.bl-gestao-item[id]{scroll-margin-top:84px}
+@keyframes bl-pisca{0%{box-shadow:0 0 0 0 rgba(177,211,75,.0)}25%{box-shadow:0 0 0 10px rgba(177,211,75,.45)}100%{box-shadow:0 0 0 0 rgba(177,211,75,0)}}
+.bl-destacado{animation:bl-pisca 2s ease-out;border-radius:18px}
+@media (max-width:760px){.bl-link span{display:none}.bl-link{padding:7px;opacity:.9}.bl-link.copiado span{display:inline}}
+@media (prefers-reduced-motion:reduce){.bl-destacado{animation:none}}

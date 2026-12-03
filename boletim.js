@@ -89,6 +89,48 @@
     return raiz.innerHTML;
   }
 
+  // ---------- Links diretos (âncoras) ----------
+  function slug(t) {
+    return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+  }
+  var RESERVADAS = { inicio: 1, boletim: 1 };
+  // Gera um link estável e único para cada seção e para cada notícia de Gente e Gestão.
+  // Prioridade: âncora escolhida no montador > título > nome da seção > tipo.
+  function ancoras(ed) {
+    var usadas = {}, res = { blocos: [], itens: {} };
+    var manuais = {};
+    var unica = function (base, reserva, manual) {
+      base = slug(base) || reserva || 'secao';
+      if (/^\d/.test(base)) base = 's-' + base;
+      var c = base, n = 2;
+      while (usadas[c] || RESERVADAS[c] || (!manual && manuais[c]) || /^sec-(acontece|eventos|gestao|gentenova)$/.test(c)) c = base + '-' + (n++);
+      usadas[c] = 1; return c;
+    };
+    // as âncoras escolhidas à mão ficam reservadas: os nomes automáticos desviam delas
+    (ed.blocos || []).forEach(function (b) {
+      if (b.ancora && slug(b.ancora)) manuais[slug(b.ancora)] = 1;
+      (b.categorias || []).forEach(function (c) { (c.itens || []).forEach(function (it) { if (it.ancora && slug(it.ancora)) manuais[slug(it.ancora)] = 1; }); });
+    });
+    (ed.blocos || []).forEach(function (b, i) {
+      var nome = b.ancora || (b.tipo === 'gestao' || b.tipo === 'caixas' ? b.secao : b.titulo) || b.secao || ({ pessoas: 'gente-nova', gestao: 'gente-e-gestao', caixas: 'destaques' })[b.tipo];
+      res.blocos[i] = unica(nome, 'secao-' + (i + 1), !!b.ancora);
+      if (b.tipo === 'gestao') {
+        res.itens[i] = {};
+        (b.categorias || []).forEach(function (c, j) {
+          var lista = Array.isArray(c.itens) ? c.itens : (b.itens || []).filter(function (it) { return it.categoria === c.nome; });
+          res.itens[i][j] = { categoria: unica(res.blocos[i] + '-' + slug(c.nome)), itens: lista.map(function (it, k) { return unica(it.ancora || it.titulo, res.blocos[i] + '-' + (k + 1), !!it.ancora); }) };
+        });
+      }
+    });
+    return res;
+  }
+
+  var ICONE_LINK = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  function botaoLink(id, rotulo) {
+    return '<button type="button" class="bl-link" data-copiar="' + esc(id) + '" aria-label="Copiar link de ' + esc(rotulo || 'esta seção') + '" title="Copiar link desta seção">' + ICONE_LINK + '<span>Copiar link</span></button>';
+  }
+
   function rotuloMes(aaaamm) {
     var m = /^(\d{4})-(\d{2})$/.exec(aaaamm || '');
     if (!m) return '';
@@ -164,22 +206,27 @@
     return '<div class="bl-destaque c-' + esc(d.cor || 'verde') + '">' + sanitizar(d.texto) + '</div>';
   }
 
-  function htmlNoticia(n, opts, tag) {
+  function htmlNoticia(n, opts, tag, linkId) {
     var disp = n.disposicao || 'esquerda';
     var midia = disp === 'texto' ? '' : htmlMidia(n.midias, n.titulo, opts);
     if (!midia) disp = 'texto';
-    var corpo = '<div class="bl-corpo">' + (tag ? '<span class="bl-tag">' + esc(tag) + '</span>' : '') +
+    var topo = tag || linkId ? '<div class="bl-corpo-topo">' + (tag ? '<span class="bl-tag">' + esc(tag) + '</span>' : '') + (linkId ? botaoLink(linkId, n.titulo) : '') + '</div>' : '';
+    var corpo = '<div class="bl-corpo">' + topo +
       (n.titulo ? '<h3 class="bl-titulo">' + esc(n.titulo) + '</h3>' : '') +
       (n.texto ? '<div class="bl-texto">' + sanitizar(n.texto) + '</div>' : '') +
       htmlDestaque(n.destaque) + htmlBotoes(n.botoes) + '</div>';
     return '<div class="bl-noticia disp-' + esc(disp) + '">' + midia + corpo + '</div>';
   }
 
-  function nomeSecao(b) { return b.secao ? '<div class="bl-secao-nome">' + esc(b.secao) + '</div>' : ''; }
+  function nomeSecao(b, linkId) {
+    if (!b.secao && !linkId) return '';
+    return '<div class="bl-secao-topo">' + (b.secao ? '<div class="bl-secao-nome">' + esc(b.secao) + '</div>' : '<span></span>') + (linkId ? botaoLink(linkId, b.titulo || b.secao) : '') + '</div>';
+  }
 
-  function blocoNoticia(b, opts) { return nomeSecao(b) + htmlNoticia(b, opts); }
+  function blocoNoticia(b, opts, an) { return nomeSecao(b, an) + htmlNoticia(b, opts); }
 
-  function blocoGestao(b, opts, idx) {
+  function blocoGestao(b, opts, idx, an, anItens) {
+    anItens = anItens || {};
     var cats = (b.categorias || []).filter(function (c) { return c && c.nome; });
     if (!cats.length) cats = [{ nome: 'Geral', icone: 'quadro' }];
     var itensDe = function (c) { return Array.isArray(c.itens) ? c.itens : (b.itens || []).filter(function (it) { return (it.categoria || cats[0].nome) === c.nome; }); };
@@ -194,19 +241,20 @@
     };
     var paineis = cats.map(function (c, i) {
       var itens = itensDe(c);
-      var conteudo = itens.length ? itens.map(function (it) { return '<div class="bl-gestao-item">' + htmlNoticia(it, opts, c.nome) + '</div>'; }).join('')
+      var aIt = anItens[(b.categorias || []).indexOf(c)] || { itens: [] };
+      var conteudo = itens.length ? itens.map(function (it, k) { var id = aIt.itens[k]; return '<div class="bl-gestao-item"' + (id ? ' id="' + esc(id) + '"' : '') + '>' + htmlNoticia(it, opts, c.nome, id) + '</div>'; }).join('')
         : '<div class="bl-gestao-vazio">Em breve, novidades de ' + esc(c.nome) + '.</div>';
       var outras = cats.length > 1 ? '<div class="bl-outras"><span>Outras categorias</span>' + cats.map(function (o, j) {
         return j === i ? '' : '<button type="button" class="bl-outra" data-ir-aba="aba-' + idx + '-' + j + '">' + icone(o.icone, 14) + esc(o.nome) + '</button>';
       }).join('') + '</div>' : '';
-      return '<div role="tabpanel" class="bl-painel" id="painel-' + idx + '-' + i + '" aria-labelledby="aba-' + idx + '-' + i + '"' + (i ? ' hidden' : '') + '>' + conteudo + outras + '</div>';
+      return '<div role="tabpanel" class="bl-painel" id="painel-' + idx + '-' + i + '" aria-labelledby="aba-' + idx + '-' + i + '"' + (aIt.categoria ? ' data-ancora="' + esc(aIt.categoria) + '"' : '') + (i ? ' hidden' : '') + '>' + conteudo + outras + '</div>';
     }).join('');
-    return nomeSecao(b) + '<div class="bl-abas-wrap">' + seta('esq') + '<div class="bl-abas" role="tablist" aria-label="' + esc(b.secao || 'Categorias') + '">' + abas + '</div>' + seta('dir') + '</div>' + paineis;
+    return nomeSecao(b, an) + '<div class="bl-abas-wrap">' + seta('esq') + '<div class="bl-abas" role="tablist" aria-label="' + esc(b.secao || 'Categorias') + '">' + abas + '</div>' + seta('dir') + '</div>' + paineis;
   }
 
-  function blocoCaixas(b) {
+  function blocoCaixas(b, an) {
     var itens = (b.itens || []).filter(function (i) { return i && (i.texto || i.marca); });
-    return nomeSecao(b) + '<div class="bl-caixas c-' + esc(b.cor || 'verde') + '">' + itens.map(function (i) {
+    return nomeSecao(b, an) + '<div class="bl-caixas c-' + esc(b.cor || 'verde') + '">' + itens.map(function (i) {
       var link = urlSegura(i.link) ? ' <a href="' + esc(urlSegura(i.link)) + '" target="_blank" rel="noopener">' + esc(i.linkTexto || 'Leia mais') + '</a>' : '';
       var txt = sanitizar(i.texto).replace(/<\/p>$/, link + '</p>');
       if (link && txt.indexOf(link) < 0) txt += link;
@@ -220,13 +268,13 @@
     return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
   }
 
-  function blocoPessoas(b) {
+  function blocoPessoas(b, an) {
     var lideres = b.variante === 'lideres';
     var cor = b.cor || (lideres ? 'petroleo' : 'verde');
     var pessoas = (b.pessoas || []).filter(function (p) { return p && (p.nome || p.foto); }).slice(0, 12);
     var n = pessoas.length;
     var classeGrade = n === 1 ? ' so1' : n === 2 ? ' so2' : (n === 4 || n === 7 || n === 8 || n > 9 ? ' mais' : '');
-    var topo = '<div class="bl-pessoas-topo c-' + esc(cor) + '"><span class="bl-folha" aria-hidden="true"></span>' +
+    var topo = '<div class="bl-pessoas-topo c-' + esc(cor) + '"><span class="bl-folha" aria-hidden="true"></span>' + (an ? botaoLink(an, b.titulo).replace('class="bl-link"', 'class="bl-link bl-link--claro"') : '') +
       '<h2>' + esc(b.titulo || '') + '</h2><div class="bl-pessoas-linha">' +
       (b.subtitulo ? '<span class="bl-pessoas-sub">' + esc(b.subtitulo) + '</span>' : '<span></span>') +
       (b.mes ? '<span class="bl-pessoas-mes"><i aria-hidden="true"></i>' + esc(b.mes) + '</span>' : '') + '</div></div>';
@@ -311,14 +359,15 @@
         }).join('') + '</div>' + (cards.length > 2 ? setas() + '<div class="bl-pontos" data-pontos-cards></div>' : '') + '</div>' : '') + '</section>';
     }
 
+    var an = ancoras(ed);
     blocos.forEach(function (b, i) {
-      var conteudo = '';
-      if (b.tipo === 'gestao') conteudo = blocoGestao(b, opts, i);
-      else if (b.tipo === 'caixas') conteudo = blocoCaixas(b);
-      else if (b.tipo === 'pessoas') conteudo = blocoPessoas(b);
-      else conteudo = blocoNoticia(b, opts);
-      var ancora = primeiro[i] ? ' id="sec-' + primeiro[i] + '"' : '';
-      h += '<section class="bl-secao" data-bloco="' + i + '"' + ancora + '>' + conteudo + '</section>';
+      var conteudo = '', id = an.blocos[i];
+      if (b.tipo === 'gestao') conteudo = blocoGestao(b, opts, i, id, an.itens[i]);
+      else if (b.tipo === 'caixas') conteudo = blocoCaixas(b, id);
+      else if (b.tipo === 'pessoas') conteudo = blocoPessoas(b, id);
+      else conteudo = blocoNoticia(b, opts, id);
+      var menu = primeiro[i] ? '<span class="bl-ancora-menu" id="sec-' + primeiro[i] + '" aria-hidden="true"></span>' : '';
+      h += '<section class="bl-secao" data-bloco="' + i + '" id="' + esc(id) + '">' + menu + conteudo + '</section>';
     });
     h += '</main>';
 
@@ -352,6 +401,9 @@
         }
       };
       if (img.complete) marca(); else img.addEventListener('load', marca);
+    });
+    raiz.querySelectorAll('[data-copiar]').forEach(function (b) {
+      b.addEventListener('click', function () { copiarLink(b.dataset.copiar, b); });
     });
     var burger = raiz.querySelector('.bl-burger');
     var nav = raiz.querySelector('.bl-menu');
@@ -515,6 +567,84 @@
     });
   }
 
+  // ---------- Links diretos: copiar e abrir ----------
+  var urlPai = '';            // endereço da página do Framer (enviado pelo embed)
+  function linkPara(id) {
+    var base, p = new URLSearchParams(location.search);
+    if (urlPai) {
+      base = urlPai.split('#')[0];
+      var ed = p.get('edicao');
+      if (ed && base.indexOf('edicao=') < 0) base += (base.indexOf('?') < 0 ? '?' : '&') + 'edicao=' + encodeURIComponent(ed);
+    } else {
+      p.delete('preview');
+      base = location.origin + location.pathname + (p.toString() ? '?' + p.toString() : '');
+    }
+    return base + '#' + id;
+  }
+  function avisoCopiado(btn, ok) {
+    var t = btn.querySelector('span');
+    if (!t) return;
+    var antes = t.textContent;
+    btn.classList.add('copiado');
+    t.textContent = ok ? 'Link copiado!' : 'Copie o link da barra';
+    setTimeout(function () { btn.classList.remove('copiado'); t.textContent = antes; }, 2000);
+  }
+  function copiarLink(id, btn) {
+    var link = linkPara(id);
+    var plano = function () {
+      var ta = document.createElement('textarea');
+      ta.value = link; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); avisoCopiado(btn, ok);
+      if (!ok) try { history.replaceState(null, '', '#' + id); } catch (e) { /* noop */ }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(function () { avisoCopiado(btn, true); }, plano);
+    else plano();
+    if (window.parent !== window) window.parent.postMessage({ tipo: 'boletim:link', id: id, link: link }, '*');
+  }
+
+  // Abre a seção do link: acha o alvo (mesmo se o nome mudou um pouco), abre a aba certa e rola até ela.
+  function irPara(hash, suave) {
+    var id = decodeURIComponent(String(hash || '').replace(/^#/, ''));
+    if (!id || id === 'inicio') return false;
+    var raiz = document.getElementById('boletim');
+    var alvo = document.getElementById(id) || raiz.querySelector('[data-ancora="' + id.replace(/"/g, '') + '"]');
+    if (!alvo) {
+      // Tolerante: aceita o começo do nome (ex.: link antigo "pausa-para-o-cafe" e seção "pausa-para-o-cafe-2").
+      var s = slug(id);
+      var cands = Array.prototype.slice.call(raiz.querySelectorAll('.bl-secao[id], .bl-gestao-item[id], .bl-painel[data-ancora]'));
+      alvo = cands.filter(function (el) { var k = el.id || el.dataset.ancora; return k.indexOf(s) === 0 || s.indexOf(k) === 0; })[0] || null;
+    }
+    if (!alvo) return false;
+    var painel = alvo.classList.contains('bl-painel') ? alvo : alvo.closest('.bl-painel');
+    if (painel && painel.hidden) { var aba = document.getElementById(painel.getAttribute('aria-labelledby')); if (aba) aba.click(); }
+    var rola = function (comportamento) {
+      var topoMenu = (raiz.querySelector('.bl-menu') || { offsetHeight: 0 }).offsetHeight;
+      // notícia de Gente e Gestão: desconta também a barra de categorias, que fica presa no topo
+      var barra = painel && alvo !== painel ? (alvo.closest('.bl-secao').querySelector('.bl-abas-wrap') || { offsetHeight: 0 }).offsetHeight : 0;
+      var y = Math.max(0, alvo.getBoundingClientRect().top + window.scrollY - topoMenu - barra - 16);
+      if (window.parent !== window) window.parent.postMessage({ tipo: 'boletim:rolar', y: y }, '*');
+      window.scrollTo({ top: y, behavior: comportamento });
+    };
+    rola(suave ? 'smooth' : 'auto');
+    // imagens que terminam de carregar mudam a altura: confirma a posição depois
+    setTimeout(function () { rola('auto'); }, 700);
+    alvo.classList.add('bl-destacado');
+    setTimeout(function () { alvo.classList.remove('bl-destacado'); }, 2200);
+    return true;
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || typeof d !== 'object') return;
+    if (d.tipo === 'boletim:pai' && typeof d.url === 'string') {
+      urlPai = d.url;
+      if (d.hash) setTimeout(function () { irPara(d.hash); }, 120);
+    }
+    if (d.tipo === 'boletim:ir' && d.hash) irPara(d.hash, true);
+  });
+  window.addEventListener('hashchange', function () { irPara(location.hash, true); });
+
   // ---------- Altura para o embed do Framer ----------
   var ultimaAltura = 0;
   function avisarAltura() {
@@ -529,7 +659,8 @@
 
   window.Boletim = {
     render: render, sanitizar: sanitizar, escolherEdicao: escolherEdicao, rotuloMes: rotuloMes,
-    edicoesPublicas: edicoesPublicas, ICONES: ICONES, icone: icone, MESES: MESES, avisarAltura: avisarAltura, urlSegura: urlSegura
+    edicoesPublicas: edicoesPublicas, ICONES: ICONES, icone: icone, MESES: MESES, avisarAltura: avisarAltura, urlSegura: urlSegura,
+    ancoras: ancoras, slug: slug
   };
 
   // ---------- Inicialização da página ----------
@@ -563,7 +694,8 @@
         var ed = escolherEdicao(dados, params);
         if (ed) document.title = 'Boletim · Edição de ' + (ed.rotulo || rotuloMes(ed.mes)) + ' · Grupo Unimed Uberlândia';
         render(raiz, dados, ed, { linkBase: location.pathname });
-        if (location.hash) { var a = document.querySelector(location.hash); if (a) a.scrollIntoView(); }
+        if (location.hash) setTimeout(function () { irPara(location.hash); }, 60);
+        if (window.parent !== window) window.parent.postMessage({ tipo: 'boletim:pronto-site' }, '*');
         avisarAltura();
       })
       .catch(function () {

@@ -264,6 +264,19 @@
       campo('Botões', edBotoes(p + '.botoes', n.botoes));
   }
 
+  function urlBoletim() { return (S.dados && S.dados.urlBoletim) || urlSite(); }
+  function linkCompleto(id) {
+    var e = edAtual(), base = urlBoletim().split('#')[0];
+    if (e && e.status === 'arquivada') base += (base.indexOf('?') < 0 ? '?' : '&') + 'edicao=' + encodeURIComponent(e.id);
+    if (e && e.status === 'espelho') base += (base.indexOf('?') < 0 ? '?' : '&') + 'espelho=true';
+    return base + '#' + id;
+  }
+  function campoLink(p, valor, auto) {
+    return campo('Link direto', '<div class="flex"><span class="link-hash">#</span>' + inp(p, valor || '', auto || '', 'text', ' data-rr-blur aria-label="Nome do link (opcional)"') +
+      '<button type="button" class="mini" data-a="copiar-link" data-id="' + esc(auto || '') + '">' + ic.dup + 'Copiar link</button></div>',
+      'Automático pelo título: <b>#' + esc(auto || '') + '</b>. Escreva outro nome só se quiser fixar o link.');
+  }
+
   function resumoBloco(b) {
     if (b.tipo === 'pessoas') return (b.titulo || '') + ' · ' + (b.pessoas || []).length + ' pessoa(s)';
     if (b.tipo === 'gestao') { normalizarGestao(b); return (b.categorias || []).reduce(function (n, k) { return n + (k.itens || []).length; }, 0) + ' notícia(s) em ' + (b.categorias || []).length + ' categorias'; }
@@ -272,8 +285,9 @@
   }
   function nomeTipo(b) { return b.tipo === 'pessoas' ? (b.variante === 'lideres' ? 'Novos líderes' : 'Gente nova') : (BLOCOS[b.tipo] || BLOCOS.noticia).nome; }
 
-  function edBloco(b, i, n) {
+  function edBloco(b, i, n, anc) {
     var p = 'blocos.' + i;
+    anc = anc || B.ancoras(edAtual());
     var aberto = !!S.abertos[b.id];
     var cab = '<div class="card-cab bloco-cab" data-a="abrir" data-id="' + b.id + '" role="button" tabindex="0" aria-expanded="' + aberto + '">' +
       '<span class="chip t-' + b.tipo + '">' + esc(nomeTipo(b)) + '</span>' +
@@ -284,7 +298,8 @@
     if (!aberto) return '<div class="card" id="bloco-' + b.id + '">' + cab + '</div>';
 
     var c = '<div class="linha">' + campo('Aparece no menu como', sel(p + '.menu', b.menu, MENUS)) +
-      campo('Nome da seção', inp(p + '.secao', b.secao, 'Ex.: Acontece na Unimed Uberlândia', 'text', ' list="secoes"')) + '</div>';
+      campo('Nome da seção', inp(p + '.secao', b.secao, 'Ex.: Acontece na Unimed Uberlândia', 'text', ' list="secoes"')) + '</div>' +
+      campoLink(p + '.ancora', b.ancora, anc.blocos[i]);
 
     if (b.tipo === 'noticia') c += edConteudo(p, b);
 
@@ -306,7 +321,7 @@
           var pi = pc + '.itens.' + n;
           return '<div class="cat-item"><div class="item-cab"><b>' + esc(it.titulo || 'Notícia ' + (n + 1)) + '</b>' +
             botoesItem(pc + '.itens', n, itens.length, '<button type="button" class="ib" data-a="dup" data-p="' + pc + '.itens" data-i="' + n + '" aria-label="Duplicar">' + ic.dup + '</button>') + '</div>' +
-            edConteudo(pi, it) + '</div>';
+            campoLink(pi + '.ancora', it.ancora, ((anc.itens[i] || {})[j] || { itens: [] }).itens[n]) + edConteudo(pi, it) + '</div>';
         }).join('');
         h += '<button type="button" class="add" data-a="add" data-p="' + pc + '.itens" data-m="itemGestao">+ Notícia em ' + esc(k.nome || 'esta categoria') + '</button></div>';
         return h;
@@ -393,7 +408,8 @@
       '<div class="dica">Para o ícone, escolha um emoji da lista ou cole outro.</div></div></div>';
 
     h += '<div class="titulo-sec">Seções do boletim</div>';
-    h += (e.blocos || []).map(function (b, i) { return edBloco(b, i, e.blocos.length); }).join('');
+    var anc = B.ancoras(e);
+    h += (e.blocos || []).map(function (b, i) { return edBloco(b, i, e.blocos.length, anc); }).join('');
     h += '<div class="titulo-sec">Adicionar seção</div><div class="add-blocos">' + Object.keys(BLOCOS).map(function (k) {
       return '<button type="button" class="add-bloco" data-a="add-bloco" data-t="' + k + '"><b>+ ' + BLOCOS[k].nome + '</b><span>' + BLOCOS[k].desc + '</span></button>';
     }).join('') + '</div>';
@@ -614,6 +630,10 @@
         var nb = BLOCOS[btn.dataset.t].novo(); e.blocos.push(nb); S.abertos[nb.id] = true; S.rolarPara = e.blocos.length - 1;
         salvar(); renderEditor(); previa(true);
         setTimeout(function () { var el = document.getElementById('bloco-' + nb.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); return;
+      case 'copiar-link':
+        var lk = linkCompleto(btn.dataset.id);
+        (navigator.clipboard ? navigator.clipboard.writeText(lk) : Promise.reject()).then(function () { toast('Link copiado: ' + lk, 4000); }, function () { modal('<h3>Link da seção</h3><p>Copie o link abaixo.</p><pre>' + esc(lk) + '</pre><div class="modal-acoes"><button type="button" class="bt verde" data-fechar>Pronto</button></div>'); });
+        return;
       case 'ver': S.rolarPara = i; if (!S.previa) acao($('#btn-previa')); previa(true); return;
       case 'destaque-on': por(e, p, { texto: '', cor: 'verde' }); break;
       case 'destaque-off': por(e, p, null); break;
@@ -998,15 +1018,21 @@
     return 'https://SEU-USUARIO.github.io/SEU-REPOSITORIO/';
   }
   function snippet(url, id) {
-    return '<div style="width:100%">\n  <iframe id="' + id + '" src="' + url + '" title="Boletim de Comunicação Interna"\n    style="width:100%;height:2400px;border:0;display:block;overflow:hidden" scrolling="no"></iframe>\n</div>\n<script>\n(function () {\n  var f = document.getElementById("' + id + '");\n  window.addEventListener("message", function (e) {\n    if (!e.data) return;\n    if (e.data.tipo === "boletim:altura") {\n      var h = parseInt(e.data.altura, 10);\n      if (h > 200) f.style.height = h + "px";\n    }\n    if (e.data.tipo === "boletim:rolar") {\n      var y = f.getBoundingClientRect().top + window.scrollY + e.data.y;\n      window.scrollTo({ top: y, behavior: "smooth" });\n    }\n  });\n})();\n<\/script>';
+    var u = url.split('?'), base = u[0], extra = u[1] ? u[1] : '';
+    return '<div style="width:100%">\n  <iframe id="' + id + '" title="Boletim de Comunicação Interna"\n    style="width:100%;height:2400px;border:0;display:block;overflow:hidden"\n    scrolling="no" allow="clipboard-write"></iframe>\n</div>\n<script>\n(function () {\n  var BASE = "' + base + '";\n  var EXTRA = "' + extra + '";\n  var f = document.getElementById("' + id + '");\n  var origem = new URL(BASE).origin;\n  var q = new URLSearchParams(EXTRA);\n  var pg = new URLSearchParams(location.search);\n  if (pg.get("edicao")) q.set("edicao", pg.get("edicao"));\n  f.src = BASE + (q.toString() ? "?" + q.toString() : "") + location.hash;\n  function avisa() {\n    f.contentWindow.postMessage({ tipo: "boletim:pai", url: location.href.split("#")[0], hash: location.hash }, origem);\n  }\n  window.addEventListener("message", function (e) {\n    if (e.origin !== origem || !e.data) return;\n    if (e.data.tipo === "boletim:altura") {\n      var h = parseInt(e.data.altura, 10);\n      if (h > 200) f.style.height = h + "px";\n    }\n    if (e.data.tipo === "boletim:rolar") {\n      var y = f.getBoundingClientRect().top + window.scrollY + e.data.y;\n      window.scrollTo({ top: y, behavior: "smooth" });\n    }\n    if (e.data.tipo === "boletim:pronto-site") avisa();\n    if (e.data.tipo === "boletim:link" && e.data.id) history.replaceState(null, "", "#" + e.data.id);\n  });\n  window.addEventListener("hashchange", function () {\n    f.contentWindow.postMessage({ tipo: "boletim:ir", hash: location.hash }, origem);\n  });\n})();\n<\/script>';
   }
   function modalFramer() {
     var u = urlSite();
     modal('<h3>Código para o Framer</h3><p>Cole cada código num bloco <b>Embed</b> (HTML) do Framer. A página principal mostra a edição atual; a de validação mostra o espelho.</p>' +
+      '<div class="campo"><label for="fr-url">Endereço da página do boletim no Framer</label><div class="flex"><input type="url" id="fr-url" value="' + esc((S.dados && S.dados.urlBoletim) || '') + '" placeholder="https://boletimgrupounimeduberlandia.framer.website/"><button type="button" class="mini" data-salva-url>Salvar</button></div><div class="dica">Usado nos botões “Copiar link” do montador. Os links copiados no próprio boletim já saem com o endereço do Framer.</div></div>' +
       '<div class="campo"><label>Página principal</label><pre id="s1">' + esc(snippet(u, 'boletim')) + '</pre><button type="button" class="mini" data-copia="s1" style="margin-top:6px">Copiar</button></div>' +
       '<div class="campo"><label>Página de validação (espelho)</label><pre id="s2">' + esc(snippet(u + '?espelho=true', 'boletim-espelho')) + '</pre><button type="button" class="mini" data-copia="s2" style="margin-top:6px">Copiar</button></div>' +
       (u.indexOf('SEU-') >= 0 ? '<div class="alerta">Configure o GitHub para o endereço do site sair preenchido.</div>' : '') +
       '<div class="modal-acoes"><button type="button" class="bt verde" data-fechar>Pronto</button></div>', function (m) {
+      m.querySelector('[data-salva-url]').addEventListener('click', function () {
+        var v = m.querySelector('#fr-url').value.trim();
+        S.dados.urlBoletim = B.urlSegura(v) || ''; salvar(); toast(S.dados.urlBoletim ? 'Endereço salvo.' : 'Endereço removido.');
+      });
       m.querySelectorAll('[data-copia]').forEach(function (b) {
         b.addEventListener('click', function () { navigator.clipboard.writeText(m.querySelector('#' + b.dataset.copia).textContent).then(function () { b.textContent = 'Copiado ✓'; }); });
       });
