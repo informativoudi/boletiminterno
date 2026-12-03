@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T18:37:13.374Z",
+ "atualizado": "2026-12-03T18:53:52.085Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -636,6 +636,33 @@
       }
      ],
      "secao": "Teste"
+    },
+    {
+     "id": "xtw1eh75",
+     "tipo": "caixas",
+     "menu": "",
+     "secao": "Giro ESG",
+     "cor": "verde",
+     "itens": [
+      {
+       "marca": "E",
+       "texto": "<a href=\"https://jornalempresasenegocios.com.br/mundo-esg/mundo-esg-02-12-2026/#:~:text=Na%20oportunidade%2C%20haver%C3%A1%20tamb%C3%A9m%20a%20apresenta%C3%A7%C3%A3o%20da,prazos%20suficientemente%20longos%20para%20financiar%20investimentos%20produtivos.\" target=\"_blank\" rel=\"noopener\">O Banco Interamericano de Desenvolvimento (BID) aprovou um empréstimo de US$ 1 bilhão ao BNDES para o programa Pró-Biomas, que amplia o crédito de longo prazo para micro, pequenas e médias empresas e pequenos produtores rurais em 2.009 municípios. Pelo menos 80% dos recursos vão para cidades com IDH abaixo da média nacional onde há pressão ambiental, expandindo o antigo modelo do Pró-Amazônia.&nbsp; &nbsp;</a>",
+       "link": "",
+       "linkTexto": "Leia mais"
+      },
+      {
+       "marca": "S",
+       "texto": "<a href=\"https://revistaamazonia.com.br/relatorio-indice-maturidade-esg-empresas-brasileiras/#:~:text=O%20principal%20desdobramento%20esperado%20%C3%A9%20a%20amplia%C3%A7%C3%A3o,com%20comunidades%2C%20meio%20ambiente%20e%20investimento%20social.\" target=\"_blank\" rel=\"noopener\">&nbsp;Apresentado em novembro pelo Pacto Global da ONU (Rede Brasil) em parceria com o IDIS, o novo Índice de Maturidade ESG mapeia como companhias nacionais integram direitos humanos, relações de trabalho, meio ambiente e integridade à operação diária, mostrando disparidades entre compromissos públicos e metas práticas de longo prazo.&nbsp;&nbsp;</a>",
+       "link": "",
+       "linkTexto": "Leia mais"
+      },
+      {
+       "marca": "G",
+       "texto": "<a href=\"https://jornalempresasenegocios.com.br/mundo-esg/mundo-esg-02-12-2026/#:~:text=Mundo%20ESG%2002%2F12%2F2026%20*%20B3%20%2F%20Carbono.,do%20mercado%20regulado%20de%20carbono%20no%20Brasil.\" target=\"_blank\" rel=\"noopener\">A B3 formaliza na primeira semana de dezembro um acordo de cooperação técnica com a Secretaria Extraordinária do Mercado de Carbono (SEMC/MF), CVM e Serpro. A parceria vai desenvolver a infraestrutura digital do Registro Central do SBCE, definir padrões internacionais de rastreabilidade de dados e preparar a negociação dos ativos ambientais no mercado de capitais.&nbsp;&nbsp;</a>",
+       "link": "",
+       "linkTexto": "Leia mais"
+      }
+     ]
     }
    ],
    "rodape": {
