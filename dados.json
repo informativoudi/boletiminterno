@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T19:28:41.229Z",
+ "atualizado": "2026-12-03T19:54:56.674Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -191,6 +191,27 @@
      "destaque": {
       "texto": "<p><b>Fique ligado: </b>seguiremos comunicando os próximos passos. Contamos com vocês nessa jornada!&nbsp;&nbsp;</p>",
       "cor": "lima"
+     }
+    },
+    {
+     "id": "xkb81ite",
+     "tipo": "noticia",
+     "menu": "acontece",
+     "secao": "Saúde e Prevenção",
+     "titulo": "Cuidar da saúde é um compromisso para o ano todo!",
+     "disposicao": "texto",
+     "midias": [],
+     "texto": "<p>Com o encerramento do Novembro Azul, concluímos um ciclo de campanhas que passou pelo <strong>Março Lilás</strong>, pelo <strong>Outubro Rosa</strong> e pelo <strong>Novembro Azul</strong>, reforçando a importância da prevenção, do diagnóstico precoce e do cuidado integral com a saúde.</p><p>Para reunir essas orientações e dar continuidade a elas, preparamos uma <strong>cartilha especial sobre a saúde da mulher e do homem</strong>. \n\nNela, você encontra informações sobre a<b><mark class=\"r-lima\"> prevenção dos cânceres de mama, colo do útero e próstata, sobre o HPV e a vacinação e sobre o acesso aos exames preventivos.</mark>\n\n</b></p><p>O material também está alinhado à <strong>Lei nº 15.377/2026</strong>, que determina que as empresas disponibilizem essas informações aos empregados, promovam ações de conscientização e orientem sobre o acesso aos serviços de diagnóstico.</p><p>Convidamos todos os colaboradores do Grupo Unimed Uberlândia a conhecer e compartilhar o conteúdo.<b>&nbsp;</b></p>",
+     "botoes": [
+      {
+       "texto": "Acesse a cartilha",
+       "url": "https://mktcomunicacao.aflip.in/cartilhaprevencaounimeduberlandia.html",
+       "cor": "verde"
+      }
+     ],
+     "destaque": {
+      "texto": "",
+      "cor": "verde"
      }
     },
     {
