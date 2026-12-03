@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-03T14:58:57.840Z",
+ "atualizado": "2026-12-03T18:37:13.374Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -59,10 +59,10 @@
      {
       "icone": "❤️",
       "titulo": " Dezembro Vermelho:",
-      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas.&nbsp;</p>",
+      "texto": "<p>Dezembro é o mês de conscientização sobre a <mark class=\"r-laranja\">prevenção ao HIV/Aids e outras ISTs. </mark>Informação, prevenção e diagnóstico precoce salvam vidas.&nbsp;<br><br></p>",
       "cor": "amarelo",
-      "link": "",
-      "linkTexto": "Saiba mais"
+      "link": "https://viverbem.unimed.coop.br/saude-em-pauta/saude-sexual/ists-sintomas-prevencao-diagnostico/",
+      "linkTexto": "Clique aqui e fique por dentro do assunto!"
      }
     ]
    },
@@ -124,7 +124,7 @@
      "disposicao": "esquerda",
      "midias": [
       {
-       "url": "https://youtube.com/shorts/MD7Xd5p7cio",
+       "url": "https://youtube.com/shorts/QuqGdoU3PWk",
        "legenda": "",
        "tipo": "video"
       },
@@ -171,7 +171,7 @@
        "tipo": "imagem"
       }
      ],
-     "texto": "<p>A PopVita, plano de saúde coletivo empresarial do Grupo Unimed Uberlândia, tem foco em modelos acessíveis e digitais. Como parte da renovação da sua presença digital, passa a se comunicar por uma nova página no Instagram: <a href=\"https://www.instagram.com/popvita_/\" target=\"_blank\" rel=\"noopener\">@popvita_</a>. Ela substitui o antigo perfil @popvitasaude.</p><p>A mudança vale apenas para as redes sociais. A operação, os fluxos de trabalho e os canais de atendimento continuam os mesmos.</p>",
+     "texto": "<p>A PopVita, plano de saúde coletivo empresarial do Grupo Unimed Uberlândia, tem foco em modelos acessíveis e digitais. Como parte da renovação da sua presença digital, passa a se comunicar por uma nova página no Instagram: <a href=\"https://www.instagram.com/popvita_?fqnt=MWVzeW1tanQzNnpwYQ==\" target=\"_blank\" rel=\"noopener\">@popvita_</a>. Ela substitui o antigo perfil <b>@popvitasaude.</b></p><p>A mudança vale apenas para as redes sociais. A operação, os fluxos de trabalho e os canais de atendimento continuam os mesmos.</p>",
      "botoes": [],
      "destaque": {
       "texto": "<p>&nbsp; Quer ajudar nesse primeiro impulso? Siga, curta e compartilhe!&nbsp;&nbsp;</p>",
@@ -186,7 +186,7 @@
      "titulo": "Remodelação do Modelo Operacional do SAD ",
      "disposicao": "texto",
      "midias": [],
-     "texto": "<p>Em [colocar a datinha], iniciamos oficialmente o Projeto de Remodelação do Modelo Operacional do Serviço de Atenção Domiciliar (SAD). O objetivo é tornar a gestão da jornada do paciente mais integrada, rastreável, segura e eficiente.</p><p>Hoje, grande parte da operação se apoia em controles manuais, planilhas, e-mails e informações distribuídas entre sistemas e equipes. O projeto vai padronizar processos assistenciais e administrativos, revisar regras de negócio e concentrar a operação nos sistemas que o Grupo já utiliza (TASY e IRYS). É um projeto estruturante, com impactos relevantes na operação e nos fluxos internos.</p><p><strong><mark class=\"r-amarelo\">Frentes de trabalho</mark></strong></p><ul><li><strong>TASY:</strong> gestão assistencial e da farmácia do SAD, iniciando pela migração da Farmácia.</li><li><strong>IRYS:</strong> entrada de demandas, autorizações, auditoria de contas e faturamento.</li><li><strong>Processos:</strong> mapeamento, padronização e revisão das regras de negócio.</li></ul><p><strong><mark class=\"r-amarelo\">Objetivos</mark></strong></p><ul><li>Reduzir a dependência de controles manuais e paralelos.</li><li>Ampliar a rastreabilidade da jornada do paciente.</li><li>Fortalecer os mecanismos de controle e auditoria.</li><li>Gerar informações e indicadores confiáveis para apoiar a gestão.</li></ul><p><strong><mark class=\"r-amarelo\">Áreas diretamente impactadas:</mark></strong> SAD (assistencial, regulação e Farmácia SAD), Auditoria Concorrente (auditoria de contas), Financeiro (Faturamento e Pré-processamento), Suprimentos, Contabilidade, Tecnologia da Informação e prestadores parceiros de Home Care.</p><p><strong><mark class=\"r-amarelo\">Frente do projeto</mark></strong></p><ul><li><strong>Patrocinadora:</strong> Mariane Santos Parreiras Tarabal</li><li><strong>Líderes:</strong> Bruno de Almeida Nogueira e Lazaro Franca Nonato</li><li><strong>Projeto:</strong> Cristal Celestino de Oliveira</li></ul><p>O sucesso depende do engajamento das áreas, da colaboração entre equipes e da transparência nas informações.</p>",
+     "texto": "<p>Em 13/10/2026, iniciamos oficialmente o <b>Projeto de Remodelação do Modelo Operacional do Serviço de Atenção Domiciliar (SAD). </b>O objetivo é tornar a gestão da jornada do paciente mais integrada, rastreável, segura e eficiente.</p><p>Hoje, grande parte da operação se apoia em controles manuais, planilhas, e-mails e informações distribuídas entre sistemas e equipes. O projeto vai padronizar processos assistenciais e administrativos, revisar regras de negócio e concentrar a operação nos sistemas que o Grupo já utiliza (TASY e IRYS). É um projeto estruturante, com impactos relevantes na operação e nos fluxos internos.</p><p><strong><mark class=\"r-amarelo\">Frentes de trabalho</mark></strong></p><ul><li><strong>TASY:</strong> gestão assistencial e da farmácia do SAD, iniciando pela migração da Farmácia.</li><li><strong>IRYS:</strong> entrada de demandas, autorizações, auditoria de contas e faturamento.</li><li><strong>Processos:</strong> mapeamento, padronização e revisão das regras de negócio.</li></ul><p><strong><mark class=\"r-amarelo\">Objetivos</mark></strong></p><ul><li>Reduzir a dependência de controles manuais e paralelos.</li><li>Ampliar a rastreabilidade da jornada do paciente.</li><li>Fortalecer os mecanismos de controle e auditoria.</li><li>Gerar informações e indicadores confiáveis para apoiar a gestão.</li></ul><p><strong><mark class=\"r-amarelo\">Áreas diretamente impactadas:</mark></strong> SAD (assistencial, regulação e Farmácia SAD), Auditoria Concorrente (auditoria de contas), Financeiro (Faturamento e Pré-processamento), Suprimentos, Contabilidade, Tecnologia da Informação e prestadores parceiros de Home Care.</p><p><strong><mark class=\"r-amarelo\">Frente do projeto</mark></strong></p><ul><li><strong>Patrocinadora:</strong> Mariane Santos Parreiras Tarabal</li><li><strong>Líderes:</strong> Bruno de Almeida Nogueira e Lazaro Franca Nonato</li><li><strong>Projeto:</strong> Cristal Celestino de Oliveira</li></ul><p>O sucesso depende do engajamento das áreas, da colaboração entre equipes e da transparência nas informações.</p>",
      "botoes": [],
      "destaque": {
       "texto": "<p><b>Fique ligado: </b>seguiremos comunicando os próximos passos. Contamos com vocês nessa jornada!&nbsp;&nbsp;</p>",
