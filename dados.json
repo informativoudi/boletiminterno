@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-04T13:57:33.995Z",
+ "atualizado": "2026-12-04T14:45:47.874Z",
  "legados": [
   {
    "rotulo": "Edição de 03/09/26",
@@ -536,8 +536,14 @@
      "menu": "eventos",
      "secao": "Guardiões",
      "titulo": "9º Fórum do Programa Guardiões",
-     "disposicao": "texto",
-     "midias": [],
+     "disposicao": "esquerda",
+     "midias": [
+      {
+       "url": "imagens/aa2c7f3aec257c62.jpg",
+       "legenda": "",
+       "tipo": "imagem"
+      }
+     ],
      "texto": "<p>O 9º Fórum do Programa Guardiões, em 24/11, foi um encontro cheio de trocas, reflexões e aprendizados. Veja alguns dos assuntos:</p><ul><li><strong>Núcleo de Auditoria:</strong> a nova estrutura e como cada linha atua em paralelo, com uma só missão.</li><li><strong>Nossa cultura em 2026:</strong> o que construímos de bom e o que merece espaço em 2027.</li><li><strong>Destinação do Imposto de Renda:</strong> como destinar parte do IR a projetos sociais apoiados pelo Instituto Unimed. Bora bater a meta?</li><li><strong>Case \"Regina George\":</strong> a atenção às informações compartilhadas no ambiente corporativo e o impacto que podem causar.</li><li><strong>Materialidade e emissões:</strong> o processo de materialidade, a construção da matriz e o resultado do inventário de gases de efeito estufa.</li></ul>",
      "botoes": [],
      "destaque": {
@@ -551,7 +557,7 @@
      "menu": "eventos",
      "secao": "Encontro de Líderes",
      "titulo": "Encontro de Líderes: cultura que vira ação",
-     "disposicao": "esquerda",
+     "disposicao": "direita",
      "midias": [
       {
        "url": "imagens/a5e0f9ee44a05068.jpg",
